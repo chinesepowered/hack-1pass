@@ -108,3 +108,11 @@ function inkDefs() {
     </filter></defs></svg>`;
   document.body.appendChild(holder.firstElementChild);
 }
+
+/** The receipt's seal: a small postmark with its cancel lines; a check when no password left the vault. */
+export function seal(ok = true) {
+  const mark = ok ? '<path d="m15.5 22.5 4.5 4.5 9-10" stroke-width="3"/>' : '<circle cx="19" cy="25" r="4.2" stroke-width="2.4"/><path d="m22 22 7-7M26.5 18.5l2 2" stroke-width="2.4"/>';
+  return `<svg class="seal-mark" viewBox="0 0 76 44" width="76" height="44" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="22" cy="22" r="19.5" stroke-width="2.6"/><circle cx="22" cy="22" r="15" stroke-width="1.2"/>${mark}
+    <path d="M47 13.5q4.5-3.5 9 0t9 0 9 0M47 22q4.5-3.5 9 0t9 0 9 0M47 30.5q4.5-3.5 9 0t9 0 9 0" stroke-width="2.4"/></svg>`;
+}

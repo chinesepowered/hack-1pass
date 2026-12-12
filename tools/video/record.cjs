@@ -24,28 +24,33 @@ const api = (p, body) =>
 // come from the app's icon module so the cards and the UI share one drawing.
 let CARDS = null;
 async function buildCards() {
-  const { icon, postmark } = await import(require("node:url").pathToFileURL(path.join(__dirname, "../../public/js/icons.js")).href);
-  const stamp = `<div class="big-stamp-wrap"><div class="perf"></div><div class="art"><small>1¢</small><img src="/assets/img/capy-face.svg" alt=""><b>NORTH POLE</b></div></div>`;
+  const { icon, postmark, stamp } = await import(require("node:url").pathToFileURL(path.join(__dirname, "../../public/js/icons.js")).href);
+  const capyStamp = `<div class="big-stamp-wrap"><div class="perf"></div><div class="art"><small>1¢</small><img src="/assets/img/capy-face.svg" alt=""><b>NORTH POLE</b></div></div>`;
+  const cancel = `<svg class="cancel" viewBox="0 0 64 30" aria-hidden="true"><path d="M2 8q7.5-5 15 0t15 0 15 0 15 0M2 15q7.5-5 15 0t15 0 15 0 15 0M2 22q7.5-5 15 0t15 0 15 0 15 0" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>`;
   const mark = postmark("2026-12-24T09:00:00", { label: "POSTED" });
   const delivered = postmark("2026-12-24T09:01:00", { label: "DELIVERED" });
   const sponsors = `<div class="sponsors"><span>${icon("lock", 28)}1Password</span><span>${icon("bot", 28)}Grok Bot</span></div>`;
   const arrow = `<div class="arr">${icon("arrow", 58)}</div>`;
   return {
-    title: `<div class="envelope">${stamp}${mark}<div class="scene"><img class="mascot" src="/assets/img/capy-claus.svg" alt="">
+    title: `<div class="envelope">${capyStamp}${mark}<div class="scene"><img class="mascot" src="/assets/img/capy-claus.svg" alt="">
       <h1 class="word">Secret Santa</h1><p class="tagline">Share access, not passwords.</p>
       <div class="starring">starring Capy Claus</div>${sponsors}</div></div>`,
     problem: `<div class="envelope"><span class="rts big">Leaked</span><div class="scene"><h2>Shared logins leak.</h2>
       <div class="chat"><div class="bubble"><small>Pip · bakery team chat</small>what's the password for the bakery account again?</div>
       <div class="bubble me"><small>Mrs. Claus</small>Gingerbread2024! please don't share it 🙏</div></div>
-      <div class="pains"><div class="pain"><b>Everyone keeps it</b>Anyone who ever saw it can still sign in.</div>
-      <div class="pain"><b>Nobody rotates it</b>Volunteers leave. The password stays the same.</div>
-      <div class="pain"><b>Now AI wants it</b>Pasting it into an agent is the same leak, with a new member.</div></div></div></div>`,
-    solution: `<div class="envelope">${stamp}${delivered}<div class="scene"><h2>Share access, not passwords.</h2>
-      <div class="flow"><div class="box"><span class="disc">${icon("mail", 50)}</span>Your team writes to Santa</div>${arrow}
-      <div class="box"><span class="disc red"><img src="/assets/img/capy-face.svg" alt=""></span>Capy Claus, your Grok Bot, signs in with 1Password</div>${arrow}
-      <div class="box"><span class="disc pine">${icon("lock", 50)}</span>Nobody sees the password, not even the AI</div></div></div></div>`,
+      <ul class="leaks"><li>${cancel}<span><b>Everyone keeps it.</b> Anyone who ever saw it can still sign in.</span></li>
+      <li>${cancel}<span><b>Nobody rotates it.</b> Volunteers leave. The password stays the same.</span></li>
+      <li>${cancel}<span><b>Now AI wants it.</b> Pasting it into an agent is the same leak, with a new member.</span></li></ul></div></div>`,
+    solution: `<div class="envelope"><div class="scene"><h2>Share access, not passwords.</h2>
+      <div class="route"><div class="route-line"></div>
+      <div class="stop"><div class="art"><div class="mini-env"><span class="to">To: <b>Santa</b><br>North Pole</span>${stamp("snowpost", 58)}</div></div>
+        <p>Your team writes to Santa</p></div>
+      <div class="stop"><div class="art"><div class="stamp-lock">${capyStamp}<span class="lock">${icon("lock", 34)}</span></div></div>
+        <p>Capy Claus, your Grok Bot, signs in with 1Password</p></div>
+      <div class="stop"><div class="art"><div class="pm-wrap">${delivered}</div></div>
+        <p>Nobody sees the password, not even the AI</p></div></div></div></div>`,
     architecture: `<div class="envelope arch"><div class="scene"><img class="diagram" src="/assets/img/architecture.svg" alt=""></div></div>`,
-    close: `<div class="envelope">${stamp}${mark}<div class="scene"><img class="mascot sm" src="/assets/img/capy-claus.svg" alt="">
+    close: `<div class="envelope">${capyStamp}${mark}<div class="scene"><img class="mascot sm" src="/assets/img/capy-claus.svg" alt="">
       <h1 class="word sm">Secret Santa</h1><p class="tagline">Your team gets the access. Capy Claus keeps the secrets.</p>
       ${sponsors}<p class="lead">Merry Christmas! Try it: <code>pnpm install &amp;&amp; pnpm demo</code></p></div></div>`,
   };

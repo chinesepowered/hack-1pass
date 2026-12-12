@@ -1,5 +1,5 @@
 import { api, esc, ago, clock, avatar, toast, stepper, statusChip, listen, debounce, capy, actIcon, patchList } from "./common.js";
-import { icon, stamp, postmark, sleighIcon } from "./icons.js";
+import { icon, stamp, postmark, sleighIcon, seal } from "./icons.js";
 import { play, soundControls } from "./sound.js";
 import { decorate } from "./decor.js";
 
@@ -68,17 +68,17 @@ function renderTop() {
   const pills = [];
   if (mode === "demo") pills.push(`<span class="pill demo" title="A demo vault and a demo bot stand in for 1Password and Grok Bot">Demo mode</span>`);
   pills.push(
-    `<span class="pill op on" title="${esc(op.label)}">${icon("lock", 15)}1Password · ${esc(
+    `<span class="pill key" title="${esc(op.label)}">${icon("lock", 15)}1Password<span class="sub"> · ${esc(
       op.kind === "desktop-app" ? "desktop app" : op.kind === "service-account" ? "service account" : "demo vault",
-    )}</span>`,
+    )}</span></span>`,
   );
   pills.push(
-    `<span class="pill ${integrations.grokBot.configured || mode === "demo" ? "on" : "off"}">${icon("bot", 15)}${
-      mode === "demo" ? "Grok Bot · demo stand-in" : integrations.grokBot.configured ? "Grok Bot · routine linked" : "Grok Bot · not linked"
-    }</span>`,
+    `<span class="pill key ${integrations.grokBot.configured || mode === "demo" ? "" : "off"}">${icon("bot", 15)}Grok Bot<span class="sub"> · ${
+      mode === "demo" ? "demo stand-in" : integrations.grokBot.configured ? "routine linked" : "not linked"
+    }</span></span>`,
   );
   pills.push(
-    `<span class="pill on">${icon("shield", 15)}Screening · ${esc(
+    `<span class="pill scr">${icon("shield", 15)}Screening · ${esc(
       integrations.grokApi.model ? `Grok ${integrations.grokApi.model.replace(/^grok-/, "")} + rules` : "rules",
     )}</span>`,
   );
@@ -93,15 +93,16 @@ function renderReceipt() {
   const shared = s.passwordsSharedWithPeople;
   const bump = (k) => (prevStats && prevStats[k] !== s[k] ? "bump" : "");
   const n = s.runsDone;
-  const via = state.mode === "demo" ? "from the vault (1Password in live mode)" : "through 1Password";
+  const demo = state.mode === "demo";
+  const via = demo ? "from the demo vault, standing in for 1Password," : "through 1Password";
   const proof = shared
-    ? `Only as a one-time 1Password spare key: it opens once, for one email, then it's gone. Every other sign-in went ${via}.`
+    ? `Only as a one-time 1Password spare key: it opens once, for one email, then it's gone. Every other sign-in went ${demo ? "through the demo vault, standing in for 1Password" : "through 1Password"}.`
     : n
       ? `Santa signed in ${via} for all ${n} deliver${n === 1 ? "y" : "ies"}. No person, and no AI, saw a password.`
-      : `Santa signs in ${via}. No person, and no AI, sees a password.`;
+      : `Santa signs in ${via.replace(/,$/, "")}. No person, and no AI, sees a password.`;
   $("kpis").innerHTML = `
     <div class="claim ${shared ? "used" : ""}" data-kpi="passwordsSharedWithPeople">
-      <span class="seal">${icon(shared ? "key" : "shield", 22)}</span>
+      <span class="seal">${seal(!shared)}</span>
       <span class="k">Passwords sent by post</span><span class="v num ${bump("passwordsSharedWithPeople")}">${shared}</span>
     </div>
     <p class="proof">${esc(proof)}</p>
@@ -262,9 +263,16 @@ function feedHtml(a) {
     <div class="tx"><span class="who">${esc(a.actor)}<span class="t">${esc(clock(a.at))}</span></span><span class="what">${esc(a.text)}</span></div></div>`;
 }
 
+function fadeIfMore(el) {
+  const more = el.scrollHeight - el.clientHeight - el.scrollTop > 4;
+  el.classList.toggle("more", more);
+}
+["feed", "audit"].forEach((id) => $(id).addEventListener("scroll", (e) => fadeIfMore(e.target), { passive: true }));
+
 function renderFeed() {
   const items = [...state.activity].reverse().slice(0, 60);
   patchList($("feed"), items.map((a) => ({ key: String(a.id), html: feedHtml(a) })), { enterClass: "new" });
+  fadeIfMore($("feed"));
 }
 
 function renderAudit() {
@@ -273,13 +281,14 @@ function renderAudit() {
     ? `<span class="ink good">${icon("check", 13)}Checked twice</span><span>Every hash and every link verified · head <code>${esc(v.headHash.slice(0, 10))}</code></span>`
     : `<span class="ink bad">${icon("alert", 13)}Tampered</span><span>The chain breaks at entry ${v.brokenAt}</span>`;
   $("list-count").textContent = `${v.checked} entries`;
-  $("audit").innerHTML = state.audit.recent
+  $("audit").innerHTML = `<div class="row head" aria-hidden="true"><span>No.</span><span>Time</span><span>Entry</span><span>Seal</span></div>` + state.audit.recent
     .map(
       (e) => `<div class="row" title="${esc(e.detail)}"><span class="seq num">#${e.seq}</span><span class="tm num">${esc(clock(e.at))}</span>
         <span class="what"><strong>${esc(e.actor)}</strong> · ${esc(e.action)}${e.runId ? ` · ${esc(e.runId)}` : ""} <span class="faint">${esc(e.detail)}</span></span>
         <span class="hash">${esc(e.hash.slice(0, 8))}</span></div>`,
     )
     .join("");
+  fadeIfMore($("audit"));
 }
 
 // ── dialogs ──

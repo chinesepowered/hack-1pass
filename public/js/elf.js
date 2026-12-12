@@ -90,7 +90,7 @@ function approvalNote(a) {
 
 function actionForm(s, a) {
   const priced = a.params.some((p) => p.kind === "choice") && a.approval.kind === "ownerAbove";
-  return `<form class="action" data-sleigh="${esc(s.id)}" data-action="${esc(a.id)}">
+  return `<form class="action" data-sleigh="${esc(s.id)}" data-action="${esc(a.id)}" novalidate>
     <div class="lh"><h3>${esc(a.label)}</h3><span class="by-sleigh" aria-hidden="true">By sleigh</span></div>
     <p class="desc">${esc(a.description)}</p>
     ${a.params.map((p) => field(s, a, p)).join("")}
@@ -203,15 +203,37 @@ function updateTotals() {
 document.addEventListener("input", (e) => {
   const el = e.target;
   if (el.id) drafts[el.id] = el.value;
+  if (el.getAttribute("aria-invalid") && String(el.value).trim()) {
+    el.removeAttribute("aria-invalid");
+    el.closest("form")?.querySelector(".form-err")?.remove();
+  }
   const c = document.querySelector(`[data-count="${el.id}"]`);
   if (c) c.textContent = el.value.length;
   updateTotals();
 });
 
+/** An empty letter gets a note in the letter's own style, instead of the browser's bubble. */
+function letterError(f, el) {
+  f.querySelector(".form-err")?.remove();
+  if (!el) return false;
+  const msg = el.matches("textarea") ? "Write your letter first: tell Santa what to post." : `Fill in ${el.labels?.[0]?.textContent?.toLowerCase() ?? "this"} first.`;
+  const note = document.createElement("p");
+  note.className = "form-err";
+  note.setAttribute("role", "alert");
+  note.innerHTML = `${icon("alert", 15)}<span></span>`;
+  note.querySelector("span").textContent = msg;
+  (el.matches("textarea") ? el.nextElementSibling ?? el : el).after(note);
+  el.setAttribute("aria-invalid", "true");
+  el.focus();
+  return true;
+}
+
 document.addEventListener("submit", async (e) => {
   const f = e.target.closest("form.action");
   if (!f) return;
   e.preventDefault();
+  const missing = [...f.querySelectorAll("[required]")].find((el) => !String(el.value).trim());
+  if (letterError(f, missing)) return;
   const params = {};
   f.querySelectorAll("[name]").forEach((el) => (params[el.name] = el.value));
   const btn = f.querySelector("button[type=submit]");

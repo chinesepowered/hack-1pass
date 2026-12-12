@@ -80,20 +80,33 @@
     .bubble { padding: 14px 22px; border-radius: 22px 22px 22px 6px; font-size: 30px; font-weight: 500; color: var(--ink); background: var(--paper-2); border: 1px solid var(--rule); }
     .bubble.me { justify-self: end; border-radius: 22px 22px 6px 22px; background: var(--gold-tint); border-color: #f1d79a; }
     .bubble small { display: block; margin-bottom: 4px; font-size: 16px; font-weight: 700; color: var(--ink-3); }
-    .pains { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; width: 100%; text-align: left; }
-    .pain { padding: 26px 28px; border-radius: 10px; font-size: 27px; line-height: 1.35; color: var(--ink-2); background: #fff; border: 1.5px solid var(--rule-2); }
-    .pain b { display: block; margin-bottom: 10px; font: 800 44px/1 var(--cond); letter-spacing: 0.02em; text-transform: uppercase; color: var(--red); }
-    .flow { display: grid; grid-template-columns: 1fr 90px 1fr 90px 1fr; align-items: stretch; width: 100%; }
-    .flow .box { display: grid; justify-items: center; gap: 18px; padding: 40px 26px; border-radius: 12px; font-size: 31px; font-weight: 600; line-height: 1.3; color: var(--ink); background: #fff; border: 1.5px solid var(--rule-2); }
-    .flow .box .disc { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--navy); }
-    .flow .box .disc.red { background: var(--red); }
-    .flow .box .disc.pine { background: var(--pine); }
-    .flow .box .disc img { width: 78px; border-radius: 20px; }
-    .flow .arr { display: grid; place-items: center; color: var(--red); }
-    .flow .box { align-content: center; }
     .envelope .rts.big { position: absolute; top: 64px; right: 84px; padding: 14px 24px 12px; font-size: 58px; border-width: 5px; border-radius: 10px;
       box-shadow: inset 0 0 0 5px #fff, inset 0 0 0 9px currentColor; transform: rotate(-9deg); background: transparent; }
-    .scene .diagram { width: 100%; max-height: 760px; object-fit: contain; }
+    .leaks { width: min(1300px, 100%); margin: 6px 0 0; padding: 0; list-style: none; text-align: left; }
+    .leaks li { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: 18px; padding: 15px 6px; font-size: 30px; line-height: 1.3; color: var(--ink-2); border-bottom: 1.5px solid var(--rule-2); }
+    .leaks li:first-child { border-top: 1.5px solid var(--rule-2); }
+    .leaks b { margin-right: 8px; font: 800 36px/1 var(--cond); letter-spacing: 0.03em; text-transform: uppercase; color: var(--navy); }
+    .leaks .cancel { width: 72px; color: var(--red); }
+
+    .route { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; width: 100%; margin-top: 18px; }
+    .route-line { position: absolute; left: 16.6%; right: 16.6%; top: 104px; height: 10px; border-radius: 2px; background: repeating-linear-gradient(-45deg, var(--red) 0 14px, #fff 14px 20px, var(--navy) 20px 34px, #fff 34px 40px); }
+    .stop { position: relative; display: grid; justify-items: center; gap: 22px; }
+    .stop > .art { height: 220px; display: grid; place-items: center; }
+    .stop p { max-width: 460px; margin: 0; font-size: 33px; font-weight: 600; line-height: 1.25; color: var(--navy); }
+    .mini-env { position: relative; width: 300px; height: 190px; padding: 26px 24px; text-align: left; border: 9px solid transparent; border-radius: 10px;
+      background: linear-gradient(#fff, #fff) padding-box, repeating-linear-gradient(-45deg, var(--red) 0 13px, #fff 13px 19px, var(--navy) 19px 32px, #fff 32px 38px) border-box;
+      box-shadow: 0 18px 30px -16px rgba(20, 33, 61, 0.45); transform: rotate(-3deg); }
+    .mini-env .to { position: absolute; left: 30px; bottom: 26px; font-size: 25px; line-height: 1.3; color: var(--ink-2); }
+    .mini-env .to b { color: var(--navy); }
+    .mini-env .stamp { position: absolute; top: 14px; right: 16px; }
+    .stamp-lock { position: relative; width: 150px; height: 182px; }
+    .stamp-lock .big-stamp-wrap { top: 0; right: 0; transform: rotate(3deg); }
+    .stamp-lock .lock { position: absolute; right: -30px; bottom: -18px; width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center;
+      color: #fff; background: var(--blue); box-shadow: 0 0 0 6px #fff, 0 12px 22px -8px rgba(20, 33, 61, 0.5); }
+    .pm-wrap { padding: 8px 18px; background: #fff; }
+    .pm-wrap .postmark { width: 280px; transform: rotate(-8deg); }
+    .envelope.arch { padding: 28px 40px; }
+    .scene .diagram { width: 100%; height: 100%; max-height: 780px; object-fit: contain; }
   </style>
 </head>
 <body>
@@ -119,12 +132,27 @@
     decorate({ every: video ? 0 : 30000, first: 3000, flyTime: 11 });
   </script>
   <script>
+    // Snow falls on the red counter, never across words: mask the canvas where text sits.
+    function snowHoles(els) {
+      const snow = document.getElementById("snow");
+      const rects = [...els].map((el) => el.getBoundingClientRect()).filter((r) => r.width && r.height);
+      const pad = 12;
+      const st = snow.style;
+      st.webkitMaskImage = st.maskImage = [...rects.map(() => "linear-gradient(#000 0 0)"), "linear-gradient(#000 0 0)"].join(",");
+      st.webkitMaskPosition = st.maskPosition = [...rects.map((r) => `${r.left - pad}px ${r.top - pad}px`), "0 0"].join(",");
+      st.webkitMaskSize = st.maskSize = [...rects.map((r) => `${r.width + pad * 2}px ${r.height + pad * 2}px`), "100% 100%"].join(",");
+      st.webkitMaskRepeat = st.maskRepeat = "no-repeat";
+      st.webkitMaskComposite = "xor";
+      st.maskComposite = "exclude";
+    }
+    addEventListener("load", () => snowHoles(document.querySelectorAll(".lane-label")));
     // A small API the video recorder drives. Everything shown is the real app running in demo mode.
     const roles = { dasher: "Dasher · social media volunteer", comet: "Comet · kitchen lead", cupid: "Cupid · holiday volunteer" };
     window.stage = {
       elf(name) {
         document.getElementById("elf").src = `/elf?as=${encodeURIComponent(name)}&embed=1`;
         document.getElementById("elf-tag").textContent = roles[name] ?? name;
+        if (!document.body.classList.contains("carding")) snowHoles(document.querySelectorAll(".lane-label"));
       },
       site(url) {
         document.getElementById("site-url").textContent = url.replace(/^https?:\/\//, "");
@@ -133,8 +161,9 @@
       },
       card(html) {
         const c = document.getElementById("card");
-        if (!html) { c.classList.remove("show"); document.body.classList.remove("carding"); return; }
+        if (!html) { c.classList.remove("show"); document.body.classList.remove("carding"); snowHoles(document.querySelectorAll(".lane-label")); return; }
         c.innerHTML = html; c.classList.add("show"); document.body.classList.add("carding");
+        requestAnimationFrame(() => snowHoles(c.querySelectorAll(".envelope")));
       },
       captions(on) { document.body.classList.toggle("captions", Boolean(on)); },
       fly(seconds) { window.secretSantaFlyover?.(seconds); },

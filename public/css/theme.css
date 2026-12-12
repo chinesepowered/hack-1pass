@@ -122,9 +122,12 @@ body.embed #snow { opacity: 0.85; }
   font-size: 13px; font-weight: 600; white-space: nowrap; color: #fff;
   background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.42);
 }
-.pill .dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.45); }
-.pill.on .dot { background: #9df5c3; }
-.pill.demo { background: #fff; color: var(--red); border-color: #fff; font-family: var(--cond); font-weight: 800; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+/* the two sponsors are the loudest things on the red counter */
+.pill.key { height: 32px; padding: 0 12px; font-size: 14px; font-weight: 700; color: var(--navy); background: #fff; border-color: #fff; box-shadow: 0 6px 14px -8px rgba(40, 0, 8, 0.6); }
+.pill.key .ic { color: var(--red); }
+.pill.key .sub { font-weight: 500; color: var(--ink-2); }
+.pill.key.off { color: var(--ink-2); background: rgba(255, 255, 255, 0.85); }
+.pill.demo { background: transparent; border: 1.5px dashed rgba(255, 255, 255, 0.75); font-family: var(--cond); font-weight: 800; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
 .who { display: flex; align-items: center; gap: 8px; font-weight: 600; white-space: nowrap; }
 
 /* ── paper ── */
@@ -309,17 +312,18 @@ body.share-page { display: grid; place-items: center; min-height: 100vh; padding
 .share-card .warn { padding: 9px 11px; border-radius: var(--radius-sm); color: var(--gold-ink); background: var(--gold-tint); border: 1px solid var(--gold-edge); font-weight: 600; }
 .fineprint { clear: both; margin-top: 18px; font-size: 12.5px; color: var(--ink-3); }
 
-/* ── sound buttons in the top bar ── */
-.sound { display: flex; gap: 6px; }
-.tog { gap: 6px; }
-.tog[aria-pressed="true"] { color: var(--red) !important; background: #fff !important; border-color: #fff !important; }
+/* ── sound buttons in the top bar: quiet icon buttons ── */
+.sound { display: flex; gap: 4px; }
+.tog { width: 34px; min-height: 32px; padding: 0; }
+.tog .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.topbar .tog, .elf-top .tog { border-color: rgba(255, 255, 255, 0.35); }
+.topbar .tog[aria-pressed="true"], .elf-top .tog[aria-pressed="true"] { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.7); }
 
 @media (max-width: 560px) {
-  .tog .lbl, .brand small { display: none; }
+  .brand small { display: none; }
   .brand .word { font-size: 23px; }
   .brand img { width: 34px; height: 34px; border-radius: 9px; }
   .topbar, .elf-top { gap: 10px; padding: 9px 14px 17px; min-height: 62px; }
-  .tog { padding: 0 9px; }
 }
 @media (max-width: 440px) {
   .who > span:not(.avatar) { display: none; }

@@ -35,6 +35,8 @@
 .action .total { font: 800 24px/1 var(--cond); color: var(--pine); }
 .action .total.over { color: var(--gold-ink); }
 .counter { margin-top: 4px; text-align: right; font-size: 12.5px; color: var(--ink-3); }
+.form-err { display: flex; align-items: center; gap: 7px; margin: 6px 0 0; font-size: 14px; font-weight: 600; color: var(--red); }
+.action [aria-invalid="true"] { border-color: var(--red); box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.14); }
 
 .plain { padding: 16px; display: grid; gap: 8px; }
 .plain label { margin: 0; }
