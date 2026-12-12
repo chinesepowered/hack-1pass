@@ -16,7 +16,7 @@
   <a href="grok-bot/SETUP.md">Live setup with Grok Bot</a>
 </p>
 
-<p align="center"><a href="docs/demo.mp4"><img src="docs/screenshots/video-poster.jpg" width="720" alt="Watch the 2½-minute demo video"></a></p>
+<p align="center"><a href="docs/demo.mp4"><img src="docs/screenshots/video-poster.jpg" width="720" alt="Watch the 2½-minute demo video: the Secret Santa title card, an airmail envelope with a Capy Claus stamp"></a></p>
 
 <p align="center"><img src="docs/screenshots/hero.jpg" alt="An elf's phone portal next to the owner's dashboard, with a $340 order waiting for approval"></p>
 
@@ -65,11 +65,12 @@ A shared password vault helps with storage, but everyone with access can still c
 
 <table>
 <tr>
-<td><img src="docs/screenshots/workshop.jpg" alt="Owner dashboard"></td>
-<td width="28%"><img src="docs/screenshots/elf-spare-key.png" alt="Elf portal with a one-time spare key"></td>
+<td><img src="docs/screenshots/workshop.jpg" alt="The owner's dashboard: the receipt line with zero passwords sent by post, the mailbag with an order waiting for approval, a stamp for each shared account and the live postmarks feed"></td>
+<td width="24%"><img src="docs/screenshots/elf-portal.png" alt="The elf portal on a phone: an airmail letter to Santa"></td>
 </tr>
 <tr>
-<td colspan="2"><img src="docs/screenshots/spare-key-run.png" alt="A run that needed a human, with a one-time 1Password spare key"></td>
+<td><img src="docs/screenshots/spare-key-run.png" alt="A letter that needed a human, with a one-time 1Password spare key"></td>
+<td width="24%"><img src="docs/screenshots/elf-spare-key.png" alt="The elf portal showing the one-time spare key from the owner"></td>
 </tr>
 </table>
 
