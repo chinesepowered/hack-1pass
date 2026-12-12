@@ -40,8 +40,29 @@ export function clock(iso) {
   return new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
 }
 
-export function avatar(name, color, size = "") {
-  return `<span class="avatar ${size}" style="background:${esc(color)}">${esc((name || "?").slice(0, 1).toUpperCase())}</span>`;
+export function avatar(name, color, size = "", hat = "elfhat") {
+  return `<span class="avatar ${size} ${hat}" style="background:${esc(color)}">${esc((name || "?").slice(0, 1).toUpperCase())}</span>`;
+}
+
+export const CAPY = "/assets/img/capy-face.svg";
+export const capy = (cls = "capy-ava") => `<img class="${cls}" src="${CAPY}" alt="Santa">`;
+
+/** A string of twinkling Christmas lights. */
+export function stringLights(el, n) {
+  if (!el) return;
+  const count = n ?? Math.max(14, Math.round(el.clientWidth / 34));
+  el.innerHTML = Array.from({ length: count }, () => '<span class="bulb"></span>').join("");
+}
+
+/** "13 sleeps till Christmas" */
+export function sleepsTillChristmas(now = new Date()) {
+  const y = now.getMonth() === 11 && now.getDate() > 25 ? now.getFullYear() + 1 : now.getFullYear();
+  const xmas = new Date(y, 11, 25);
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const days = Math.round((xmas - today) / 86400000);
+  if (days === 0) return "🎄 Merry Christmas!";
+  if (days === 1) return "🎄 1 sleep till Christmas";
+  return `🎄 ${days} sleeps till Christmas`;
 }
 
 export function toast(msg, tone = "") {
@@ -64,13 +85,19 @@ export function stepper(run) {
   const needsApproval = run.approval?.required;
   const order = ["asked", "checked", "approved", "bot", "done"];
   const labels = {
-    asked: "Asked",
+    asked: "Wished",
     checked: "Checked",
     approved: needsApproval ? "Owner OK" : "Auto OK",
     bot: "Santa",
-    done: s === "failed" ? "Failed" : s === "needs_human" ? "Needs a human" : "Done",
+    done: s === "failed" ? "Failed" : s === "needs_human" ? "Needs a human" : "Delivered",
   };
-  const icons = { asked: "✉", checked: "🛡", approved: "👍", bot: "🛷", done: s === "needs_human" ? "🙋" : s === "failed" ? "!" : "🎁" };
+  const icons = {
+    asked: "📝",
+    checked: "🛡",
+    approved: "👍",
+    bot: `<img class="capy-mini" src="/assets/img/capy-face.svg" alt="">`,
+    done: s === "needs_human" ? "🙋" : s === "failed" ? "!" : "🎁",
+  };
   let reached = 0;
   let mode = "on";
   let stopAt = -1;
@@ -100,7 +127,7 @@ export function stepper(run) {
       if (i <= reached) cls = "on";
       if (i === reached + 1 && (mode === "wait" || mode === "now") && stopAt < 0) cls = mode;
       if (i === stopAt) cls = "stop";
-      return `<span class="step ${cls}"><span class="b">${icons[k]}</span>${esc(labels[k])}</span>`;
+      return `<span class="step ${cls}"><span class="b">${icons[k]}</span>${esc(labels[k])}</span>`; // icons are trusted markup
     })
     .join("")}</div>`;
 }
@@ -111,7 +138,7 @@ export const STATUS = {
   awaiting_approval: ["Needs your OK", "warn"],
   approved: ["Queued for Santa", "bot"],
   in_progress: ["Santa is on it", "bot"],
-  done: ["Done", "good"],
+  done: ["Delivered 🎁", "good"],
   failed: ["Failed", "bad"],
   needs_human: ["Needs a human", "warn"],
   rejected: ["Declined", "bad"],

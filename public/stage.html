@@ -4,80 +4,95 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stage · Secret Santa</title>
-  <link rel="icon" href="/assets/img/logo.svg">
+  <link rel="icon" href="/assets/img/capy-face.svg">
   <link rel="stylesheet" href="/assets/css/theme.css">
   <style>
     body { overflow: hidden; }
-    .stage { position: relative; z-index: 1; display: grid; grid-template-columns: 430px 1fr; gap: 22px; padding: 22px 26px 26px; height: 100vh; }
+    .stage { position: relative; z-index: 1; display: grid; grid-template-columns: 430px 1fr; gap: 24px; padding: 30px 26px 26px; height: 100vh; }
+    body.captions .stage { height: calc(100vh - 118px); }
     .lane { display: grid; grid-template-rows: auto 1fr; gap: 10px; min-height: 0; }
-    .lane-label { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; letter-spacing: -0.01em; }
-    .lane-label .tag { font-size: 12px; font-weight: 700; color: var(--muted); }
-    .phone { border-radius: 38px; padding: 12px; background: linear-gradient(160deg, #283350, #101828); box-shadow: 0 30px 60px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.08); min-height: 0; display: grid; }
-    .phone iframe { width: 100%; height: 100%; border: 0; border-radius: 28px; background: var(--bg-1); }
-    .screen { border-radius: 18px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.08); min-height: 0; display: grid; }
-    .screen iframe { width: 100%; height: 100%; border: 0; background: var(--bg-1); }
-    #site { position: absolute; right: 40px; top: 90px; width: 760px; height: 640px; z-index: 20; display: grid; grid-template-rows: 40px 1fr;
-      border-radius: 14px; overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.15);
-      transform: translateX(120%) rotate(2deg); transition: transform .55s cubic-bezier(.2,.8,.2,1); background: #fff; }
+    .lane-label { display: flex; align-items: center; gap: 10px; color: #fff; font-family: var(--display); font-size: 28px; line-height: 1; text-shadow: 0 2px 0 rgba(0,0,0,.25); }
+    .lane-label .tag { font-family: var(--font); font-size: 13px; font-weight: 800; opacity: .85; }
+    .lane-label img { width: 30px; height: 30px; border-radius: 9px; box-shadow: 0 0 0 2px #fff; }
+    .phone { border-radius: 40px; padding: 12px; background: linear-gradient(160deg, #ffffff, #f1e4e6); box-shadow: 0 30px 60px rgba(60,0,10,.5), inset 0 0 0 2px #fff; min-height: 0; display: grid; }
+    .phone iframe { width: 100%; height: 100%; border: 0; border-radius: 30px; background: var(--red-2); }
+    .screen { border-radius: 20px; overflow: hidden; box-shadow: 0 30px 60px rgba(60,0,10,.45), 0 0 0 6px #fff; min-height: 0; display: grid; }
+    .screen iframe { width: 100%; height: 100%; border: 0; background: var(--red-2); }
+    #site { position: absolute; right: 40px; top: 104px; width: 760px; height: 640px; z-index: 20; display: grid; grid-template-rows: 42px 1fr;
+      border-radius: 16px; overflow: hidden; box-shadow: 0 40px 90px rgba(40,0,8,.6), 0 0 0 6px #fff;
+      transform: translateX(125%) rotate(2deg); transition: transform .55s cubic-bezier(.2,.8,.2,1); background: #fff; }
     #site.show { transform: translateX(0) rotate(0); }
-    #site .bar { display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #e8ecf2; color: #333; font-size: 13px; }
+    #site .bar { display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #f1e4e6; color: #333; font-size: 13px; }
     #site .bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; display: inline-block; }
     #site .bar i:nth-child(2) { background: #febc2e; } #site .bar i:nth-child(3) { background: #28c840; }
-    #site .url { margin-left: 10px; flex: 1; background: #fff; border-radius: 7px; padding: 4px 10px; color: #555; font-family: var(--mono); font-size: 12px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    #site .url { margin-left: 10px; flex: 1; background: #fff; border-radius: 8px; padding: 4px 10px; color: #555; font-family: var(--mono); font-size: 12px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
     #site iframe { width: 100%; height: 100%; border: 0; }
-    #caption { position: absolute; left: 50%; bottom: 34px; transform: translate(-50%, 20px); max-width: 1280px; padding: 14px 24px; border-radius: 16px;
-      background: rgba(5, 9, 20, 0.82); border: 1px solid rgba(255,255,255,.14); font-size: 25px; font-weight: 650; line-height: 1.35; text-align: center;
-      opacity: 0; transition: opacity .3s ease, transform .3s ease; z-index: 60; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+    #caption { position: absolute; left: 50%; bottom: 34px; transform: translate(-50%, 20px); max-width: 1640px; padding: 12px 26px; border-radius: 18px;
+      background: linear-gradient(180deg, #a5101f, #7e0a19); color: #fff; border: 3px solid var(--gold-2); font-size: 24px; font-weight: 800; line-height: 1.32; text-align: center;
+      opacity: 0; transition: opacity .3s ease, transform .3s ease; z-index: 60; box-shadow: 0 16px 40px rgba(40,0,8,.55); }
     #caption.show { opacity: 1; transform: translate(-50%, 0); }
-    #ring { position: absolute; z-index: 25; border: 3px solid var(--gold); border-radius: 16px; box-shadow: 0 0 0 6px rgba(255,200,87,.18), 0 0 40px rgba(255,200,87,.35);
+    body.captions #caption { bottom: 18px; }
+    #ring { position: absolute; z-index: 25; border: 4px solid var(--gold-2); border-radius: 18px; box-shadow: 0 0 0 7px rgba(255,211,107,.35), 0 0 46px rgba(255,211,107,.6);
       pointer-events: none; opacity: 0; transition: all .35s ease; }
     #ring.show { opacity: 1; }
-    /* video helpers: full-screen scene cards and a caption band that never covers the UI */
-    body.captions .stage { height: calc(100vh - 116px); }
-    body.captions #caption { bottom: 14px; font-size: 23px; padding: 10px 22px; max-width: 1760px; }
     #card { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity .6s ease;
-      background: radial-gradient(1100px 600px at 80% -10%, rgba(255,77,100,.18), transparent 60%), radial-gradient(900px 500px at -10% 110%, rgba(47,211,154,.12), transparent 60%), linear-gradient(180deg, #0c1428, #070b18); }
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.08' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M30 18v24M18 30h24M21 21l18 18M39 21 21 39'/%3E%3Cpath d='M118 92v20M108 102h20M111 95l14 14M125 95l-14 14'/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(1100px 650px at 50% 0%, #ee4255, transparent 65%), linear-gradient(180deg, #b8162b, #7e0a19); }
     #card.show { opacity: 1; }
     body.carding #snow { z-index: 45; }
-    .scene { width: min(1500px, 90vw); display: grid; gap: 26px; justify-items: center; text-align: center; }
-    .scene .logo { width: 150px; height: 150px; filter: drop-shadow(0 18px 40px rgba(255,77,100,.45)); }
-    .scene h1 { font-size: 96px; margin: 0; letter-spacing: -0.04em; line-height: 1; }
-    .scene h2 { font-size: 58px; margin: 0; letter-spacing: -0.03em; line-height: 1.08; }
-    .scene .lead { font-size: 34px; color: #cfd8f0; margin: 0; line-height: 1.35; }
-    .scene .tagline { font-size: 40px; font-weight: 750; background: linear-gradient(90deg, #ffd477, #ff7a8a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    body.carding .flyover { z-index: 47; }
+    .stage-lights { position: absolute; top: -4px; left: 0; right: 0; height: 26px; z-index: 35; }
+    body.carding .stage-lights { z-index: 46; }
+    .drift { z-index: 50; height: 90px; background-size: 1400px 90px; }
+    .scene { width: min(1500px, 90vw); display: grid; gap: 24px; justify-items: center; text-align: center; color: #fff; }
+    .scene .mascot { width: 320px; filter: drop-shadow(0 26px 40px rgba(40,0,8,.45)); }
+    .scene .mascot.sm { width: 240px; }
+    .scene h1 { font-family: var(--display); font-size: 120px; margin: 0; line-height: .9; text-shadow: 0 6px 0 rgba(0,0,0,.25); }
+    .scene h2 { font-family: var(--display); font-size: 80px; margin: 0; line-height: 1; text-shadow: 0 5px 0 rgba(0,0,0,.25); }
+    .scene .lead { font-size: 30px; font-weight: 800; margin: 0; opacity: .95; }
+    .scene .tagline { font-size: 42px; font-weight: 900; color: #fff; background: #fff; color: var(--red-2); padding: 6px 22px; border-radius: 999px; box-shadow: 0 8px 20px rgba(40,0,8,.35); }
+    .scene .starring { font-family: var(--display); font-size: 40px; color: var(--gold-2); text-shadow: 0 3px 0 rgba(0,0,0,.25); }
     .scene .sponsors { display: flex; gap: 14px; }
-    .scene .sponsors span { font-size: 22px; font-weight: 750; padding: 10px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06); }
-    .scene .pains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; width: 100%; text-align: left; }
-    .scene .pain { padding: 24px; border-radius: 20px; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.1); font-size: 25px; line-height: 1.35; }
-    .scene .pain b { display: block; font-size: 30px; margin-bottom: 8px; }
-    .scene .chat { display: grid; gap: 10px; justify-items: start; width: 760px; text-align: left; }
-    .scene .bubble { padding: 14px 20px; border-radius: 22px 22px 22px 6px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.12); font-size: 26px; }
-    .scene .bubble.me { justify-self: end; border-radius: 22px 22px 6px 22px; background: rgba(47,125,225,.35); }
-    .scene .bubble small { display: block; font-size: 16px; color: #9aa8c7; margin-bottom: 4px; }
-    .scene .flow { display: grid; grid-template-columns: 1fr 70px 1fr 70px 1fr; align-items: center; width: 100%; }
-    .scene .flow .box { padding: 28px 22px; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); font-size: 27px; font-weight: 700; line-height: 1.3; }
-    .scene .flow .box .ic { font-size: 54px; display: block; margin-bottom: 10px; }
-    .scene .flow .arr { font-size: 44px; color: #ffc857; }
-    .scene .diagram { width: 1560px; max-width: 94vw; border-radius: 26px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .scene .sponsors span { font-size: 22px; font-weight: 900; padding: 10px 20px; border-radius: 999px; background: rgba(255,255,255,.16); border: 2px solid rgba(255,255,255,.5); }
+    .scene .pains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; width: 100%; text-align: left; }
+    .scene .pain { padding: 24px; border-radius: 22px; background: #fff; color: var(--text); font-size: 24px; font-weight: 700; line-height: 1.35; box-shadow: 0 16px 34px rgba(40,0,8,.35); }
+    .scene .pain b { display: block; font-family: var(--display); font-size: 38px; line-height: 1; color: var(--red-2); margin-bottom: 8px; }
+    .scene .chat { display: grid; gap: 10px; justify-items: start; width: 780px; text-align: left; }
+    .scene .bubble { padding: 14px 20px; border-radius: 22px 22px 22px 6px; background: #fff; color: var(--text); font-size: 26px; font-weight: 700; box-shadow: 0 10px 24px rgba(40,0,8,.3); }
+    .scene .bubble.me { justify-self: end; border-radius: 22px 22px 6px 22px; background: #fff3d4; }
+    .scene .bubble small { display: block; font-size: 15px; color: var(--muted); margin-bottom: 4px; font-weight: 800; }
+    .scene .flow { display: grid; grid-template-columns: 1fr 80px 1fr 80px 1fr; align-items: center; width: 100%; }
+    .scene .flow .box { padding: 30px 22px; border-radius: 24px; background: #fff; color: var(--text); font-size: 27px; font-weight: 800; line-height: 1.3; box-shadow: 0 16px 34px rgba(40,0,8,.35); }
+    .scene .flow .box .ic { font-size: 56px; display: block; margin-bottom: 10px; }
+    .scene .flow .arr { font-size: 50px; color: var(--gold-2); text-shadow: 0 3px 0 rgba(0,0,0,.25); }
+    .scene .diagram { width: 1560px; max-width: 94vw; border-radius: 28px; box-shadow: 0 40px 90px rgba(40,0,8,.55), 0 0 0 6px #fff; }
   </style>
 </head>
 <body>
-  <canvas id="snow" data-density="50"></canvas>
+  <canvas id="snow" data-density="120"></canvas>
   <div class="stage">
     <section class="lane">
-      <div class="lane-label"><img src="/assets/img/logo.svg" alt="" width="26">Elf portal <span class="tag" id="elf-tag">Dasher · on their phone</span></div>
+      <div class="lane-label"><img src="/assets/img/capy-face.svg" alt="">Elf portal <span class="tag" id="elf-tag">Dasher · on their phone</span></div>
       <div class="phone"><iframe id="elf" title="Elf portal" src="/elf?as=dasher&embed=1"></iframe></div>
     </section>
     <section class="lane">
-      <div class="lane-label">Owner dashboard <span class="tag">Mrs. Claus · North Pole Bakery</span></div>
+      <div class="lane-label">🤶 Santa's workshop <span class="tag">Mrs. Claus · North Pole Bakery</span></div>
       <div class="screen"><iframe id="workshop" title="Owner dashboard" src="/workshop?embed=1"></iframe></div>
     </section>
   </div>
   <div id="site"><div class="bar"><i></i><i></i><i></i><span class="url" id="site-url"></span></div><iframe id="site-frame" title="Website"></iframe></div>
+  <div class="lights stage-lights" id="lights" aria-hidden="true"></div>
   <div id="card"></div>
   <div id="caption"></div>
   <div id="ring"></div>
   <script type="module" src="/assets/js/snow.js"></script>
+  <script type="module">
+    import { stringLights } from "/assets/js/common.js";
+    import { decorate } from "/assets/js/decor.js";
+    stringLights(document.getElementById("lights"), 56);
+    const video = location.search.includes("video");
+    decorate({ ornaments: false, every: video ? 0 : 30000, first: 3000, flyTime: 13 });
+  </script>
   <script>
     // A small API the video recorder drives. Everything shown is the real app running in demo mode.
     const roles = { dasher: "Dasher · social media volunteer", comet: "Comet · kitchen lead", cupid: "Cupid · holiday volunteer" };
@@ -97,6 +112,7 @@
         c.innerHTML = html; c.classList.add("show"); document.body.classList.add("carding");
       },
       captions(on) { document.body.classList.toggle("captions", Boolean(on)); },
+      fly(seconds) { window.secretSantaFlyover?.(seconds); },
       hideSite() { document.getElementById("site").classList.remove("show"); },
       caption(text) {
         const c = document.getElementById("caption");

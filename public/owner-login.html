@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sign in · Secret Santa</title>
-  <link rel="icon" href="/assets/img/logo.svg">
+  <link rel="icon" href="/assets/img/capy-face.svg">
   <link rel="stylesheet" href="/assets/css/theme.css">
 </head>
 <body>
-  <canvas id="snow"></canvas>
+  <canvas id="snow" data-density="110"></canvas>
   <main class="app center-page">
-    <form class="card auth-card" method="post" action="/workshop/login">
-      <div class="brand"><img src="/assets/img/logo.svg" alt="">Secret Santa</div>
+    <form class="card auth-card snowcap" method="post" action="/workshop/login">
+      <img class="capy-bob" src="/assets/img/capy-claus.svg" alt="Capy Claus" style="width:120px;display:block;margin:0 auto 6px"><div class="brand"><span class="word">Secret Santa</span></div>
       <h1>Owner sign-in</h1>
       <p class="muted">Use the owner key you keep in 1Password (<code>SECRETSANTA_OWNER_KEY</code>).</p>
       <p class="muted" id="err" hidden style="color:#ff9aa6">That key didn't match.</p>
@@ -22,5 +22,6 @@
   </main>
   <script>if (location.search.includes("error")) document.getElementById("err").hidden = false;</script>
   <script type="module" src="/assets/js/snow.js"></script>
+  <script type="module">import { decorate } from "/assets/js/decor.js"; decorate({ ornaments: false });</script>
 </body>
 </html>

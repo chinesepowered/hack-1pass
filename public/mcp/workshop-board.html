@@ -5,27 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Secret Santa workshop board</title>
 <style>
-  :root { --bg: #0c1428; --card: rgba(255,255,255,.06); --line: rgba(255,255,255,.1); --text: #eef3ff; --muted: #9aa8c7; --good: #7ff0c4; --warn: #ffd98a; --bad: #ff9aa6; --ice: #b9e6ff; }
+  :root { --bg: #b8162b; --card: #ffffff; --line: #f1dde0; --text: #3a1a20; --muted: #7a575d; --good: #1d8a52; --warn: #a06a00; --bad: #b8162b; --ice: #1f4fa8; }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); background: linear-gradient(180deg, #111c36, #070b18); padding: 14px; }
-  h1 { margin: 0; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+  body { margin: 0; font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); background: linear-gradient(180deg, #c8172e, #8e0c20); padding: 14px; }
+  #root { background: #fff; border-radius: 16px; padding: 4px 12px 10px; box-shadow: 0 10px 24px rgba(60,0,10,.35); }
+  h1 { margin: 0 0 10px; font-size: 18px; display: flex; align-items: center; gap: 8px; color: #fff; font-family: Georgia, serif; }
+  h1 .muted { color: rgba(255,255,255,.85); font-family: inherit; }
   .k { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
-  .kp { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
-  .kp b { display: block; font-size: 20px; }
+  .kp { background: #fffaf5; border: 2px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+  .kp b { display: block; font-size: 22px; color: #b8162b; }
   .kp span { color: var(--muted); font-size: 11px; font-weight: 700; }
   .kp.hero b { color: var(--good); }
-  .row { display: flex; gap: 8px; align-items: center; padding: 7px 9px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); margin-top: 6px; }
-  .dot { width: 18px; height: 18px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 10px; font-weight: 800; color: #0b1020; flex: none; }
+  .kp { position: relative; }
+  .kp::before { content: ""; position: absolute; left: 10px; right: 10px; top: -5px; height: 9px; border-radius: 9px 9px 4px 4px; background: #f4f8ff; opacity: .9; }
+  .row { display: flex; gap: 8px; align-items: center; padding: 7px 9px; border-radius: 10px; background: #fffaf5; border: 2px solid var(--line); margin-top: 6px; }
+  .dot { width: 18px; height: 18px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 10px; font-weight: 800; color: #fff; flex: none; }
   .chip { margin-left: auto; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
   .chip.done { color: var(--good); } .chip.awaiting_approval, .chip.needs_human { color: var(--warn); } .chip.blocked, .chip.denied, .chip.failed, .chip.rejected { color: var(--bad); } .chip.in_progress, .chip.approved { color: var(--ice); }
-  h2 { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 14px 0 4px; }
+  h2 { font-size: 16px; color: #b8162b; margin: 14px 0 4px; font-family: Georgia, serif; }
   .muted { color: var(--muted); }
   .ok { color: var(--good); font-weight: 700; }
 </style>
 </head>
 <body>
-  <h1>🛷 Secret Santa <span class="muted" id="org"></span></h1>
-  <div id="root" class="muted" style="margin-top:12px">Loading the workshop…</div>
+  <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="30" height="30" aria-hidden="true">
+  <defs>
+    <linearGradient id="b-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f8a5b"/><stop offset="1" stop-color="#0f5a3a"/></linearGradient>
+    <radialGradient id="b-fur" cx="0.42" cy="0.3" r="0.85"><stop offset="0" stop-color="#d9a06a"/><stop offset="0.7" stop-color="#b47843"/><stop offset="1" stop-color="#9a6234"/></radialGradient>
+    <linearGradient id="b-hat" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#d9263f"/><stop offset="1" stop-color="#ff5d70"/></linearGradient>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="32" fill="url(#b-bg)"/>
+  <ellipse cx="22" cy="74" rx="9" ry="8" fill="#9a6234"/>
+  <ellipse cx="106" cy="74" rx="9" ry="8" fill="#9a6234"/>
+  <rect x="20" y="48" width="88" height="80" rx="34" fill="url(#b-fur)"/>
+  <ellipse cx="34" cy="92" rx="9" ry="5.5" fill="#ff7d99" opacity="0.6"/>
+  <ellipse cx="94" cy="92" rx="9" ry="5.5" fill="#ff7d99" opacity="0.6"/>
+  <ellipse cx="45" cy="78" rx="6.5" ry="7.2" fill="#21140c"/>
+  <ellipse cx="83" cy="78" rx="6.5" ry="7.2" fill="#21140c"/>
+  <circle cx="47.5" cy="75" r="2.6" fill="#fff"/><circle cx="85.5" cy="75" r="2.6" fill="#fff"/>
+  <rect x="44" y="84" width="40" height="30" rx="15" fill="#e8b685"/>
+  <rect x="53" y="86" width="22" height="10" rx="5" fill="#5e3a22"/>
+  <path d="M58 101 Q61 105 64 101 Q67 105 70 101" stroke="#5e3a22" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M22 56 C22 30 42 14 68 12 C92 10 108 22 116 40 C110 37 103 37 98 40 C98 46 97 52 96 56 Z" fill="url(#b-hat)"/>
+  <rect x="16" y="50" width="96" height="16" rx="8" fill="#fff"/>
+  <circle cx="118" cy="44" r="9" fill="#fff"/>
+</svg> Secret Santa <span class="muted" id="org"></span> <span class="muted">🎄</span></h1>
+  <div id="root" class="muted" style="margin-top:12px;padding:14px">Loading the workshop…</div>
 <script>
   // Minimal MCP Apps bridge (JSON-RPC over postMessage): initialize, then render tool results.
   let nextId = 1;

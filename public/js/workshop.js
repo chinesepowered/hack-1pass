@@ -1,16 +1,36 @@
-import { api, esc, ago, clock, avatar, toast, stepper, statusChip, listen, debounce } from "./common.js";
+import { api, esc, ago, clock, avatar, toast, stepper, statusChip, listen, debounce, capy, stringLights, sleepsTillChristmas } from "./common.js";
+import { play, soundControls } from "./sound.js";
+import { decorate } from "./decor.js";
 
 const qs = new URLSearchParams(location.search);
 if (qs.has("embed")) document.body.classList.add("embed");
 
 let state = null;
 let prevStats = null;
+const lastStatus = new Map(); // run id -> status, to ring the right bell on changes
+const lastSpare = new Set();
 const seen = new Set();
 const $ = (id) => document.getElementById(id);
+
+function ringBells(runs) {
+  const first = lastStatus.size === 0;
+  for (const r of runs) {
+    const before = lastStatus.get(r.id);
+    if (!first && before !== r.status) {
+      if (r.status === "done") play("jingle");
+      else if (r.status === "awaiting_approval" || r.status === "needs_human") play("chime");
+      else if (r.status === "blocked" || r.status === "denied") play("nope");
+    }
+    if (!first && r.spareKey && !lastSpare.has(r.id)) play("sparkle");
+    lastStatus.set(r.id, r.status);
+    if (r.spareKey) lastSpare.add(r.id);
+  }
+}
 
 async function load() {
   try {
     state = await api("/api/workshop/state");
+    ringBells(state.runs);
     render();
   } catch (e) {
     if (e.status === 401) location.reload();
@@ -32,7 +52,7 @@ function renderTop() {
   const { owner, integrations, mode } = state;
   $("org").textContent = `${owner.org} · workshop`;
   const op = integrations.onePassword;
-  const pills = [];
+  const pills = [`<span class="pill xmas">${esc(sleepsTillChristmas())}</span>`];
   if (mode === "demo") pills.push(`<span class="pill demo" title="Demo vault and demo bot stand in for 1Password and Grok Bot">🎬 Demo mode</span>`);
   pills.push(
     `<span class="pill op on" title="${esc(op.label)}"><span class="dot"></span>1Password · ${esc(
@@ -41,7 +61,7 @@ function renderTop() {
   );
   pills.push(
     `<span class="pill ${integrations.grokBot.configured ? "on" : ""}"><span class="dot"></span>${
-      mode === "demo" ? "Demo bot (Grok Bot stand-in)" : integrations.grokBot.configured ? "Grok Bot · routine linked" : "Grok Bot · not linked"
+      mode === "demo" ? "Grok Bot · demo stand-in" : integrations.grokBot.configured ? "Grok Bot · routine linked" : "Grok Bot · not linked"
     }</span>`,
   );
   pills.push(
@@ -50,14 +70,14 @@ function renderTop() {
     )}</span>`,
   );
   $("pills").innerHTML = pills.join("");
-  $("who").innerHTML = `${avatar(owner.name, "#ffc857")} <span>${esc(owner.name)}</span>`;
+  $("who").innerHTML = `${avatar(owner.name, "#ffc857", "", "santahat")} <span>${esc(owner.name)}</span>`;
   $("demo-dock").hidden = mode !== "demo";
 }
 
-function kpi(key, label, value, sub, cls = "") {
+function kpi(key, label, value, sub, cls = "", deco = "") {
   const changed = prevStats && prevStats[key] !== state.stats[key];
-  return `<div class="card kpi ${cls}" data-kpi="${key}"><div class="label">${label}</div>
-    <div class="value"><span class="${changed ? "bump" : ""}">${value}</span></div><div class="sub">${sub}</div></div>`;
+  return `<div class="card kpi snowcap ${cls}" data-kpi="${key}"><div class="label">${label}</div>
+    <div class="value"><span class="${changed ? "bump" : ""}">${value}</span></div><div class="sub">${sub}</div>${deco}</div>`;
 }
 
 function renderKpis() {
@@ -66,15 +86,16 @@ function renderKpis() {
   $("kpis").innerHTML = [
     kpi(
       "passwordsSharedWithPeople",
-      "Passwords handed to people",
+      "🔑 Passwords handed to people",
       shared,
       shared === 0 ? "Your team never sees one" : `Only as one-time spare keys`,
       `hero ${shared ? "used" : ""}`,
+      `<img class="deco capy-bob" src="/assets/img/capy-claus.svg" alt="">`,
     ),
-    kpi("runsDone", "Runs completed by Santa", s.runsDone, `${s.runsTotal} requests in total`),
-    kpi("avgSecondsToDone", "Average ask → done", s.avgSecondsToDone == null ? "–" : `${s.avgSecondsToDone}s`, "nobody waits on the owner"),
-    kpi("pendingApprovals", "Waiting for your OK", s.pendingApprovals, "approve here or in Grok Bot", s.pendingApprovals ? "alert" : ""),
-    kpi("rotationsAvoided", "Password changes avoided", s.rotationsAvoided, "removed elves never had one"),
+    kpi("runsDone", "🎁 Delivered by Santa", s.runsDone, `${s.runsTotal} wishes in total`),
+    kpi("avgSecondsToDone", "⏱ Wish → delivered", s.avgSecondsToDone == null ? "–" : `${s.avgSecondsToDone}s`, "nobody waits on the owner"),
+    kpi("pendingApprovals", "🔔 Waiting for your OK", s.pendingApprovals, "approve here or in Grok Bot", s.pendingApprovals ? "alert" : ""),
+    kpi("rotationsAvoided", "🧹 Password changes avoided", s.rotationsAvoided, "removed elves never had one"),
   ].join("");
   prevStats = { ...s };
 }
@@ -179,7 +200,7 @@ function runHtml(r) {
   if (r.spareKey) {
     body += `<div class="result"><span class="chip op">🗝️ 1Password spare key → ${esc(r.spareKey.recipient)} · opens once · gone at ${esc(clock(r.spareKey.expiresAt))}</span></div>`;
   }
-  return `<article class="run ${cls}" data-run="${esc(r.id)}">
+  return `<article class="run ${cls} st-${esc(r.status)}" data-run="${esc(r.id)}">
     <div class="top">${avatar(r.elf.name, r.elf.color, "sm")}
       <div class="title">${esc(r.elf.name)}<span class="arrow">→</span>${esc(r.action.label)} <span class="faint">on</span> ${esc(r.sleigh.icon)} ${esc(r.sleigh.name)}</div>
       ${scr} ${statusChip(r.status)} <span class="when">${esc(r.id)} · ${esc(ago(r.createdAt))}</span></div>
@@ -191,7 +212,7 @@ function renderRuns() {
   $("run-count").textContent = runs.length;
   const pending = runs.filter((r) => r.status === "awaiting_approval");
   const rest = runs.filter((r) => r.status !== "awaiting_approval").slice(0, 14);
-  $("runs").innerHTML = runs.length ? [...pending, ...rest].map(runHtml).join("") : `<div class="empty">No runs yet. When an elf asks, it shows up here.</div>`;
+  $("runs").innerHTML = runs.length ? [...pending, ...rest].map(runHtml).join("") : `<div class="empty">${capy()}No deliveries yet. When an elf makes a wish, it lands here.</div>`;
 }
 
 function renderFeed() {
@@ -200,7 +221,8 @@ function renderFeed() {
   $("feed").innerHTML = items
     .map((a) => {
       const fresh = !first && !seen.has(a.id);
-      return `<div class="act ${esc(a.tone)} ${fresh ? "new" : ""}"><span class="i">${esc(a.icon)}</span>
+      const icon = /^Santa \(|^Capy/.test(a.actor) ? capy() : esc(a.icon);
+      return `<div class="act ${esc(a.tone)} ${fresh ? "new" : ""}"><span class="i">${icon}</span>
         <div><span class="who">${esc(a.actor)}<span class="t">${esc(clock(a.at))}</span></span>${esc(a.text)}</div></div>`;
     })
     .join("");
@@ -350,5 +372,9 @@ listen("/api/workshop/events", {
   sleigh: reload,
 });
 
+stringLights($("lights"));
+addEventListener("resize", debounce(() => stringLights($("lights")), 200));
+soundControls($("sound"));
+decorate();
 load();
 setInterval(() => state && renderRuns(), 30_000);

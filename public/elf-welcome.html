@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Elf portal · Secret Santa</title>
-  <link rel="icon" href="/assets/img/logo.svg">
+  <link rel="icon" href="/assets/img/capy-face.svg">
   <link rel="stylesheet" href="/assets/css/theme.css">
 </head>
 <body>
-  <canvas id="snow"></canvas>
+  <canvas id="snow" data-density="110"></canvas>
   <main class="app center-page">
-    <div class="card auth-card">
-      <div class="brand"><img src="/assets/img/logo.svg" alt="">Secret Santa</div>
+    <div class="card auth-card snowcap">
+      <img class="capy-bob" src="/assets/img/capy-claus.svg" alt="Capy Claus" style="width:120px;display:block;margin:0 auto 6px"><div class="brand"><span class="word">Secret Santa</span></div>
       <h1>Elf portal</h1>
       <p class="muted">Open the invite link your owner sent you. It signs you in here. It's never a password to anything.</p>
       <p class="muted" id="bad" hidden style="color:#ff9aa6">That invite link isn't valid anymore. Ask the owner for a new one.</p>
@@ -19,5 +19,6 @@
   </main>
   <script>if (location.search.includes("invalid")) document.getElementById("bad").hidden = false;</script>
   <script type="module" src="/assets/js/snow.js"></script>
+  <script type="module">import { decorate } from "/assets/js/decor.js"; decorate({ ornaments: false });</script>
 </body>
 </html>

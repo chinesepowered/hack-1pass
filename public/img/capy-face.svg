@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Secret Santa">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f8a5b"/><stop offset="1" stop-color="#0f5a3a"/></linearGradient>
+    <radialGradient id="fur" cx="0.42" cy="0.3" r="0.85"><stop offset="0" stop-color="#d9a06a"/><stop offset="0.7" stop-color="#b47843"/><stop offset="1" stop-color="#9a6234"/></radialGradient>
+    <linearGradient id="hat" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#d9263f"/><stop offset="1" stop-color="#ff5d70"/></linearGradient>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="32" fill="url(#bg)"/>
+  <ellipse cx="22" cy="74" rx="9" ry="8" fill="#9a6234"/>
+  <ellipse cx="106" cy="74" rx="9" ry="8" fill="#9a6234"/>
+  <rect x="20" y="48" width="88" height="80" rx="34" fill="url(#fur)"/>
+  <ellipse cx="34" cy="92" rx="9" ry="5.5" fill="#ff7d99" opacity="0.6"/>
+  <ellipse cx="94" cy="92" rx="9" ry="5.5" fill="#ff7d99" opacity="0.6"/>
+  <ellipse cx="45" cy="78" rx="6.5" ry="7.2" fill="#21140c"/>
+  <ellipse cx="83" cy="78" rx="6.5" ry="7.2" fill="#21140c"/>
+  <circle cx="47.5" cy="75" r="2.6" fill="#fff"/><circle cx="85.5" cy="75" r="2.6" fill="#fff"/>
+  <rect x="44" y="84" width="40" height="30" rx="15" fill="#e8b685"/>
+  <rect x="53" y="86" width="22" height="10" rx="5" fill="#5e3a22"/>
+  <path d="M58 101 Q61 105 64 101 Q67 105 70 101" stroke="#5e3a22" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M22 56 C22 30 42 14 68 12 C92 10 108 22 116 40 C110 37 103 37 98 40 C98 46 97 52 96 56 Z" fill="url(#hat)"/>
+  <rect x="16" y="50" width="96" height="16" rx="8" fill="#fff"/>
+  <circle cx="118" cy="44" r="9" fill="#fff"/>
+</svg>

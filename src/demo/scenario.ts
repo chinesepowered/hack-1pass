@@ -32,7 +32,8 @@ export function scenarioRouter(o: { santa: SecretSanta; vault: DemoVault; sites:
 
   const sharePage = (body: string) => `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Spare key · Secret Santa</title>
-<link rel="stylesheet" href="/assets/css/theme.css"></head><body class="share-page"><main class="share-card">
+<link rel="icon" href="/assets/img/capy-face.svg"><link rel="stylesheet" href="/assets/css/theme.css"></head><body class="share-page"><main class="share-card snowcap">
+<img class="capy-bob" src="/assets/img/capy-claus.svg" alt="Capy Claus" style="width:96px;float:right;margin:-6px -6px 0 8px">
 <div class="share-badge">🗝️ One-time spare key</div>${body}
 <p class="fineprint">Demo stand-in. In live mode this page is a real 1Password share link: it opens once, only for the
 email it was shared with, and expires after an hour.</p></main></body></html>`;

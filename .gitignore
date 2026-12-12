@@ -9,3 +9,7 @@ tools/video/.venv/
 tools/video/out/
 tools/video/.cache/
 __pycache__/
+
+# local-only settings (Claude Code + Impeccable)
+.claude/settings.local.json
+.impeccable/config.local.json

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 74" preserveAspectRatio="none">
+  <!-- little pines -->
+  <g>
+    <path d="M140 46 L156 18 L172 46 Z M144 34 L156 8 L168 34 Z" fill="#1d8a52"/>
+    <path d="M150 22 l6 -10 6 10" fill="#29a866"/>
+    <path d="M156 4 l2 4 4 1 -4 1 -2 4 -2 -4 -4 -1 4 -1 z" fill="#ffd36b"/>
+    <path d="M820 50 L840 14 L860 50 Z M826 34 L840 4 L854 34 Z" fill="#1d8a52"/>
+    <path d="M840 0 l2 4 4 1 -4 1 -2 4 -2 -4 -4 -1 4 -1 z" fill="#ffd36b"/>
+    <path d="M876 52 L888 30 L900 52 Z" fill="#29a866"/>
+  </g>
+  <!-- presents -->
+  <g>
+    <rect x="420" y="30" width="26" height="22" rx="3" fill="#d62839"/><rect x="430" y="30" width="6" height="22" fill="#ffd36b"/><rect x="420" y="38" width="26" height="5" fill="#ffd36b"/>
+    <rect x="450" y="38" width="20" height="16" rx="3" fill="#29a866"/><rect x="458" y="38" width="5" height="16" fill="#fff"/>
+    <rect x="1040" y="34" width="24" height="20" rx="3" fill="#2f7de1"/><rect x="1049" y="34" width="6" height="20" fill="#fff"/>
+  </g>
+  <!-- back drift -->
+  <path d="M0 52 Q60 30 130 44 Q200 58 280 40 Q360 24 450 44 Q540 62 630 42 Q720 24 810 46 Q900 64 990 44 Q1080 26 1200 50 L1200 74 L0 74 Z" fill="#e7eef8"/>
+  <!-- front drift -->
+  <path d="M0 60 Q90 44 180 56 Q270 68 360 54 Q450 40 540 56 Q630 72 720 58 Q810 44 900 58 Q990 72 1080 56 Q1140 48 1200 60 L1200 74 L0 74 Z" fill="#ffffff"/>
+  <g fill="#ffffff"><circle cx="300" cy="50" r="8"/><circle cx="660" cy="52" r="7"/><circle cx="960" cy="52" r="8"/></g>
+</svg>

@@ -1,14 +1,32 @@
-import { api, esc, ago, clock, avatar, toast, stepper, statusChip, listen, debounce } from "./common.js";
+import { api, esc, ago, clock, avatar, toast, stepper, statusChip, listen, debounce, stringLights, sleepsTillChristmas } from "./common.js";
+import { play, prefs, soundControls } from "./sound.js";
+import { decorate } from "./decor.js";
 
 const qs = new URLSearchParams(location.search);
 if (qs.has("embed")) document.body.classList.add("embed");
 const $ = (id) => document.getElementById(id);
 let me = null;
 const drafts = {}; // keep what the elf typed across live re-renders
+const seen = new Map(); // run id -> status, for sleigh bells when Santa delivers
+
+function ringBells(runs) {
+  const first = seen.size === 0;
+  for (const r of runs) {
+    const before = seen.get(r.id);
+    if (!first && before && before !== r.status) {
+      if (r.status === "done") play("jingle");
+      else if (r.status === "needs_human") play("chime");
+    }
+    if (!first && r.spareKey?.link && !seen.has(`${r.id}:spare`)) play("sparkle");
+    seen.set(r.id, r.status);
+    if (r.spareKey?.link) seen.set(`${r.id}:spare`, true);
+  }
+}
 
 async function load() {
   try {
     me = await api("/api/elf/me");
+    ringBells(me.runs);
     render();
   } catch (e) {
     if (e.status === 403 && e.data?.removed) return renderGone(e.data);
@@ -19,7 +37,11 @@ const reload = debounce(load, 120);
 
 function renderGone(d) {
   $("who").innerHTML = avatar(d.name, "#666");
-  $("main").innerHTML = `<div class="card gone"><div class="big">🧹</div>
+  if (!seen.has("gone")) {
+    if (seen.size) play("nope");
+    seen.set("gone", true);
+  }
+  $("main").innerHTML = `<div class="card gone snowcap"><img class="capy capy-bob" src="/assets/img/capy-claus.svg" alt="">
     <h1>Your access was removed</h1>
     <p>${esc(d.owner?.name ?? "The owner")} took ${esc(d.name)} off the sleigh ${d.removedAt ? esc(ago(d.removedAt)) : ""}.</p>
     <p>You never had any of the passwords, so there's nothing to hand back. Thanks for helping out! 🎄</p></div>`;
@@ -33,7 +55,7 @@ function field(sleigh, action, p) {
   const id = `${sleigh.id}-${action.id}-${p.name}`;
   const v = drafts[id] ?? "";
   if (p.kind === "longtext")
-    return `<label for="${id}">${esc(p.label)}</label><textarea id="${id}" name="${esc(p.name)}" maxlength="${p.maxLength ?? 1000}" placeholder="${esc(p.placeholder ?? "")}" ${p.required ? "required" : ""}>${esc(v)}</textarea>
+    return `<div class="dear">Dear Santa,</div><label class="sr" for="${id}">${esc(p.label)}</label><textarea id="${id}" name="${esc(p.name)}" maxlength="${p.maxLength ?? 1000}" placeholder="${esc(p.placeholder ?? "")}" ${p.required ? "required" : ""}>${esc(v)}</textarea>
       <div class="counter"><span data-count="${id}">${v.length}</span> / ${p.maxLength ?? 1000}</div>`;
   if (p.kind === "choice")
     return `<label for="${id}">${esc(p.label)}</label><select id="${id}" name="${esc(p.name)}">${Object.entries(p.choices)
@@ -87,7 +109,7 @@ function render() {
   const sleighs = me.sleighs.length
     ? me.sleighs
         .map(
-          (s) => `<section class="card sl"><div class="head"><div class="icon">${esc(s.icon)}</div>
+          (s) => `<section class="card sl snowcap"><div class="head"><div class="icon">${esc(s.icon)}</div>
           <div style="flex:1"><div class="name">${esc(s.name)}</div><div class="sub">${esc(s.handle ?? s.kind)}${
             s.until ? ` · your access ends ${esc(new Date(s.until).toLocaleDateString("en-US", { month: "short", day: "numeric" }))}` : ""
           }</div></div>
@@ -100,12 +122,14 @@ function render() {
     ? `<section class="card plain"><label style="margin:0">Or just say it (Grok fills in the form)</label>
        <div class="row"><input type="text" id="plain" placeholder="Post that we're closed on the 25th"><button class="btn" id="plain-go">Fill in</button></div></section>`
     : "";
-  $("main").innerHTML = `<section class="card hello"><h1>Hi ${esc(me.elf.name)} 👋</h1>
-      <p>Ask Santa, ${esc(me.owner.name)}'s Grok Bot, to do things on the bakery's accounts.</p>
-      <div class="nopw">🔑 You'll never need a password. Santa signs in with 1Password, and even Santa never sees it.</div></section>
+  $("main").innerHTML = `<section class="card hello snowcap"><h1>Ho ho ho, ${esc(me.elf.name)}!</h1>
+      <p>Make a wish and Santa, ${esc(me.owner.name)}'s Grok Bot, does it on the bakery's accounts.</p>
+      <div class="nopw">🔑 You'll never need a password. Santa signs in with 1Password, and even Santa never sees it.</div>
+      <div class="xmas-line">${esc(sleepsTillChristmas())}</div>
+      <img class="capy capy-bob" src="/assets/img/capy-claus.svg" alt="Capy Claus"></section>
     ${sleighs}${plain}
-    <h2 class="section-title" style="margin:6px 4px 0">📜 My runs</h2>
-    <div class="myruns">${me.runs.length ? me.runs.map(myRun).join("") : `<div class="empty">Nothing yet. Ask Santa above.</div>`}</div>`;
+    <h2 class="section-title" style="margin:6px 4px 0">🎁 My wishes</h2>
+    <div class="myruns">${me.runs.length ? me.runs.map(myRun).join("") : `<div class="empty">No wishes yet. Ask Santa above.</div>`}</div>`;
   updateTotals();
 }
 
@@ -143,11 +167,15 @@ document.addEventListener("submit", async (e) => {
   const btn = f.querySelector("button[type=submit]");
   btn.disabled = true;
   try {
+    play("pop");
     const run = await api("/api/elf/runs", { body: { sleighId: f.dataset.sleigh, actionId: f.dataset.action, params } });
     f.querySelectorAll("[id]").forEach((el) => delete drafts[el.id]);
-    if (run.status === "blocked" || run.status === "denied") toast(`⛔ ${run.denialReason}`, "bad");
-    else if (run.status === "awaiting_approval") toast(`⏳ Sent to ${me.owner.name} for an OK`);
-    else toast("🛷 Santa's on it");
+    seen.set(run.id, run.status);
+    if (run.status === "blocked" || run.status === "denied") {
+      play("nope");
+      toast(`⛔ ${run.denialReason}`, "bad");
+    } else if (run.status === "awaiting_approval") toast(`🔔 Sent to ${me.owner.name} for an OK`);
+    else toast("🛷 Ho ho ho! Santa's on it");
     await load();
   } catch (err) {
     toast(err.message, "bad");
@@ -177,5 +205,9 @@ document.addEventListener("click", async (e) => {
 });
 
 listen("/api/elf/events", { run: reload, elf: reload, sleigh: reload });
+stringLights($("lights"));
+soundControls($("sound"));
+decorate({ ornaments: false });
+void prefs;
 load();
 setInterval(() => me && !document.activeElement?.matches("textarea,input,select") && render(), 30_000);

@@ -1,9 +1,10 @@
-"""Narration + muxing for the Secret Santa demo video.
+"""Narration, music and muxing for the Secret Santa demo video.
 
     uv run narrate.py voice   -> out/narration/<scene>.mp3 and out/narration.json (durations)
-    uv run narrate.py mux     -> combines out/raw.mp4 + narration (placed by out/timeline.json) into docs/demo.mp4
+    uv run narrate.py music   -> out/music.mp3, a Christmas instrumental as long as the recording
+    uv run narrate.py mux     -> out/raw.mp4 + narration + ducked music + sound effects -> docs/demo.mp4
 
-The text-to-speech key is read from the environment (TTS_API_KEY) and never written to disk here.
+The audio API key is read from the environment (TTS_API_KEY) and never written to disk here.
 """
 
 from __future__ import annotations
@@ -65,6 +66,48 @@ def voice() -> None:
     print(f"narration: {len(scenes)} scenes, {total:.1f}s of speech")
 
 
+MUSIC_PROMPT = (
+    "Cozy, cheerful Christmas instrumental for a playful product demo video. Sleigh bells, glockenspiel "
+    "and celesta carry a light, bouncy melody over pizzicato strings, warm upright bass and soft brushed "
+    "drums. Magical, warm and festive, like a holiday movie montage, but gentle and steady so a voiceover "
+    "sits clearly on top. Instrumental only, no vocals. Ends softly with a final sleigh-bell shimmer."
+)
+
+
+def music() -> None:
+    key = os.environ.get("TTS_API_KEY")
+    if not key:
+        sys.exit("Set TTS_API_KEY.")
+    total = float(json.loads((OUT / "timeline.json").read_text())["total"])
+    length_ms = min(300_000, int((total + 3) * 1000))
+    CACHE.mkdir(exist_ok=True)
+    h = hashlib.sha256(json.dumps([MUSIC_PROMPT, length_ms]).encode()).hexdigest()[:16]
+    cached = CACHE / f"music-{h}.mp3"
+    if not cached.exists():
+        print(f"composing {length_ms / 1000:.0f}s of music ...", flush=True)
+        with httpx.Client(timeout=600) as client:
+            body = {"prompt": MUSIC_PROMPT, "music_length_ms": length_ms, "force_instrumental": True}
+            res = client.post(
+                "https://api.elevenlabs.io/v1/music",
+                params={"output_format": "mp3_44100_128"},
+                headers={"xi-api-key": key, "content-type": "application/json"},
+                json=body,
+            )
+            if res.status_code in (400, 422):  # older API without force_instrumental
+                body.pop("force_instrumental")
+                res = client.post(
+                    "https://api.elevenlabs.io/v1/music",
+                    params={"output_format": "mp3_44100_128"},
+                    headers={"xi-api-key": key, "content-type": "application/json"},
+                    json=body,
+                )
+            if res.status_code != 200:
+                sys.exit(f"music failed: HTTP {res.status_code} {res.text[:300]}")
+            cached.write_bytes(res.content)
+    (OUT / "music.mp3").write_bytes(cached.read_bytes())
+    print(f"music: {duration(OUT / 'music.mp3'):.1f}s")
+
+
 def mux() -> None:
     narration = {s["id"]: s for s in json.loads((OUT / "narration.json").read_text())["scenes"]}
     timeline = json.loads((OUT / "timeline.json").read_text())
@@ -79,9 +122,31 @@ def mux() -> None:
         delay_ms = int(round((scene["start"] + scene["audioDelay"]) * 1000))
         filters.append(f"[{i}:a]aresample=44100,adelay={delay_ms}|{delay_ms}[a{i}]")
         labels.append(f"[a{i}]")
-    filters.append(
-        f"{''.join(labels)}amix=inputs={len(labels)}:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11,apad,atrim=0:{total:.3f}[aout]"
-    )
+    # voice: all narration clips placed on the timeline, loudness-normalised, then split so it can key the ducking
+    filters.append(f"{''.join(labels)}amix=inputs={len(labels)}:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=44100,apad,atrim=0:{total:.3f},asplit=2[voice][key]")
+    mix = ["[voice]"]
+    music_file = OUT / "music.mp3"
+    if music_file.exists():
+        mi = len(labels) + 1
+        inputs += ["-i", str(music_file)]
+        # Start the music late enough that its own soft ending lands on the last frame (after the title card).
+        offset = max(0.0, total - duration(music_file) - 0.4)
+        off_ms = int(offset * 1000)
+        filters.append(
+            f"[{mi}:a]aresample=44100,volume=0.40,afade=t=in:st=0:d=1.8,adelay={off_ms}|{off_ms},"
+            f"afade=t=out:st={max(0.0, total - 2.5):.3f}:d=2.5,apad,atrim=0:{total:.3f}[m0]"
+        )
+        filters.append("[m0][key]sidechaincompress=threshold=0.02:ratio=6:attack=40:release=600:makeup=1[music]")
+        mix.append("[music]")
+    else:
+        filters.append("[key]anullsink")
+    sfx_file = OUT / "sfx-track.wav"
+    if sfx_file.exists():
+        si = len(labels) + 1 + (1 if music_file.exists() else 0)
+        inputs += ["-i", str(sfx_file)]
+        filters.append(f"[{si}:a]aresample=44100,volume=1.1,apad,atrim=0:{total:.3f}[sfx]")
+        mix.append("[sfx]")
+    filters.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0,alimiter=limit=0.89:level=false[aout]")
     fade_out = max(0.0, total - 0.9)
     target = ROOT / "docs" / "demo.mp4"
     target.parent.mkdir(exist_ok=True)
@@ -101,4 +166,4 @@ def mux() -> None:
 
 
 if __name__ == "__main__":
-    {"voice": voice, "mux": mux}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: sys.exit(__doc__))()
+    {"voice": voice, "music": music, "mux": mux}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: sys.exit(__doc__))()
