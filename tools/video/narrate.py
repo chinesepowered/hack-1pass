@@ -76,8 +76,6 @@ MUSIC_PROMPT = (
 
 def music() -> None:
     key = os.environ.get("TTS_API_KEY")
-    if not key:
-        sys.exit("Set TTS_API_KEY.")
     total = float(json.loads((OUT / "timeline.json").read_text())["total"])
     length_ms = min(300_000, int((total + 3) * 1000))
     CACHE.mkdir(exist_ok=True)
@@ -89,6 +87,8 @@ def music() -> None:
         if not cached.exists():
             sys.exit(f"MUSIC_FILE not found: {reuse}")
     if not cached.exists():
+        if not key:
+            sys.exit("Set TTS_API_KEY (or MUSIC_FILE to reuse a track).")
         print(f"composing {length_ms / 1000:.0f}s of music ...", flush=True)
         with httpx.Client(timeout=600) as client:
             body = {"prompt": MUSIC_PROMPT, "music_length_ms": length_ms, "force_instrumental": True}

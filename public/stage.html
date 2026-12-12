@@ -89,8 +89,8 @@
     .leaks .cancel { width: 72px; color: var(--red); }
 
     .route { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; width: 100%; margin-top: 18px; }
-    .route-line { position: absolute; left: 16.6%; right: 16.6%; top: 104px; height: 10px; border-radius: 2px; background: repeating-linear-gradient(-45deg, var(--red) 0 14px, #fff 14px 20px, var(--navy) 20px 34px, #fff 34px 40px); }
-    .stop { position: relative; display: grid; justify-items: center; gap: 22px; }
+    .route-line { position: absolute; z-index: 0; left: 16.6%; right: calc(16.6% + 118px); top: 104px; height: 10px; border-radius: 2px; background: repeating-linear-gradient(-45deg, var(--red) 0 14px, #fff 14px 20px, var(--navy) 20px 34px, #fff 34px 40px); }
+    .stop { position: relative; z-index: 1; display: grid; justify-items: center; gap: 22px; }
     .stop > .art { height: 220px; display: grid; place-items: center; }
     .stop p { max-width: 460px; margin: 0; font-size: 33px; font-weight: 600; line-height: 1.25; color: var(--navy); }
     .mini-env { position: relative; width: 300px; height: 190px; padding: 26px 24px; text-align: left; border: 9px solid transparent; border-radius: 10px;
@@ -101,10 +101,10 @@
     .mini-env .stamp { position: absolute; top: 14px; right: 16px; }
     .stamp-lock { position: relative; width: 150px; height: 182px; }
     .stamp-lock .big-stamp-wrap { top: 0; right: 0; transform: rotate(3deg); }
-    .stamp-lock .lock { position: absolute; right: -30px; bottom: -18px; width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center;
+    .stamp-lock .lock { position: absolute; left: -42px; top: -26px; width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center;
       color: #fff; background: var(--blue); box-shadow: 0 0 0 6px #fff, 0 12px 22px -8px rgba(20, 33, 61, 0.5); }
     .pm-wrap { padding: 8px 18px; background: #fff; }
-    .pm-wrap .postmark { width: 280px; transform: rotate(-8deg); }
+    .pm-wrap .postmark { width: 280px; color: var(--red); transform: rotate(-8deg); }
     .envelope.arch { padding: 28px 40px; }
     .scene .diagram { width: 100%; height: 100%; max-height: 780px; object-fit: contain; }
   </style>
