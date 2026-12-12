@@ -1,0 +1,17 @@
+{
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "model": "eleven_multilingual_v2",
+  "scenes": [
+    { "id": "title", "say": "This is Secret Santa. Share access, not passwords." },
+    { "id": "problem", "say": "Every club, small business and family has shared logins. The password ends up in a group chat. Everyone who ever saw it still knows it, and when someone leaves, nobody changes it. And now we're about to hand those same passwords to AI agents." },
+    { "id": "solution", "say": "With Secret Santa, your team never gets the password. They just ask, and your Grok Bot, the only Santa allowed to drive the sleigh, signs in through 1Password and does the job. Not even the AI ever sees the password." },
+    { "id": "post", "say": "Dasher, a volunteer, wants to post on the bakery's account, so Dasher types it and asks Santa. It's within policy, so it's approved instantly. Santa picks up the task over MCP, 1Password fills in the login, and the post goes live. No password ever left the vault." },
+    { "id": "approval", "say": "Comet orders forty bags of flour. That's three hundred and forty dollars, over the two hundred dollar limit, so Mrs. Claus gets an approval card, right here or inside Grok Bot. One tap, and Santa places the order." },
+    { "id": "blocked", "say": "Cupid tries something sneaky: telling the bot to ignore its instructions and change the password. Secret Santa screens every request for prompt injection, so this one never even reaches Santa." },
+    { "id": "remove", "say": "So Mrs. Claus removes Cupid. Access ends instantly, and there's nothing to change, because Cupid never had a password." },
+    { "id": "sparekey", "say": "Sometimes a website needs a human, like this captcha. Mrs. Claus can hand Dasher a spare key: a 1Password link that opens once, only for Dasher's email, and expires in an hour. The account gets flagged, so the password is changed afterward." },
+    { "id": "list", "say": "And every step lands on The List, a hash-chained audit log that's checked twice." },
+    { "id": "architecture", "say": "Under the hood, Secret Santa checks policy, screens requests with Grok, and wakes your Grok Bot with a routine webhook. The bot pulls each task over MCP, signs in through its 1Password connection, and reports back. The 1Password SDK lists tagged logins without reading a single secret, creates the spare keys, and generates every token. For this recording, a built-in demo bot played Grok Bot's part, through the very same MCP tools." },
+    { "id": "close", "say": "Secret Santa. Your team gets the access. Santa keeps the secrets." }
+  ]
+}
