@@ -10,13 +10,13 @@
 </p>
 
 <p align="center">
-  <a href="docs/demo.mp4"><b>▶ Watch the demo</b></a> ·
+  <a href="https://www.youtube.com/watch?v=B0406Xd8R7k"><b>▶ Watch the demo on YouTube</b></a> ·
   <a href="#run-it-in-60-seconds">Run it in 60 seconds</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="grok-bot/SETUP.md">Live setup with Grok Bot</a>
 </p>
 
-<p align="center"><a href="docs/demo.mp4"><img src="docs/screenshots/video-poster.jpg" width="720" alt="Watch the 2½-minute demo video: the Secret Santa title card, an airmail envelope with a Capy Claus stamp"></a></p>
+<p align="center"><a href="https://www.youtube.com/watch?v=B0406Xd8R7k"><img src="docs/screenshots/video-poster.jpg" width="720" alt="Watch the 2½-minute demo video: the Secret Santa title card, an airmail envelope with a Capy Claus stamp"></a></p>
 
 <p align="center"><img src="docs/screenshots/hero.jpg" alt="An elf's phone portal next to the owner's dashboard, with a $340 order waiting for approval"></p>
 
@@ -55,7 +55,7 @@ A shared password vault helps with storage, but everyone with access can still c
 
 ## Demo
 
-<a href="docs/demo.mp4"><b>▶ docs/demo.mp4</b></a> (2½ minutes, narrated, captioned) shows the whole story, recorded from the real app in demo mode:
+<a href="https://www.youtube.com/watch?v=B0406Xd8R7k"><b>▶ Watch on YouTube</b></a> (2½ minutes, narrated, captioned; also in the repo as [`docs/demo.mp4`](docs/demo.mp4)) shows the whole story, recorded from the real app in demo mode:
 
 1. **Dasher** posts on the bakery's Snowpost account. Within policy, approved automatically, published, with zero passwords seen.
 2. **Comet** orders $340 of flour. That's over the $200 limit, so Mrs. Claus approves with one tap and Santa places the order.
