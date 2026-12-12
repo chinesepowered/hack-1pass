@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secret Santa workshop board</title>
+<style>
+  :root { --bg: #0c1428; --card: rgba(255,255,255,.06); --line: rgba(255,255,255,.1); --text: #eef3ff; --muted: #9aa8c7; --good: #7ff0c4; --warn: #ffd98a; --bad: #ff9aa6; --ice: #b9e6ff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); background: linear-gradient(180deg, #111c36, #070b18); padding: 14px; }
+  h1 { margin: 0; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+  .k { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
+  .kp { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+  .kp b { display: block; font-size: 20px; }
+  .kp span { color: var(--muted); font-size: 11px; font-weight: 700; }
+  .kp.hero b { color: var(--good); }
+  .row { display: flex; gap: 8px; align-items: center; padding: 7px 9px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); margin-top: 6px; }
+  .dot { width: 18px; height: 18px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 10px; font-weight: 800; color: #0b1020; flex: none; }
+  .chip { margin-left: auto; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+  .chip.done { color: var(--good); } .chip.awaiting_approval, .chip.needs_human { color: var(--warn); } .chip.blocked, .chip.denied, .chip.failed, .chip.rejected { color: var(--bad); } .chip.in_progress, .chip.approved { color: var(--ice); }
+  h2 { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 14px 0 4px; }
+  .muted { color: var(--muted); }
+  .ok { color: var(--good); font-weight: 700; }
+</style>
+</head>
+<body>
+  <h1>🛷 Secret Santa <span class="muted" id="org"></span></h1>
+  <div id="root" class="muted" style="margin-top:12px">Loading the workshop…</div>
+<script>
+  // Minimal MCP Apps bridge (JSON-RPC over postMessage): initialize, then render tool results.
+  let nextId = 1;
+  const pending = new Map();
+  const send = (msg) => window.parent.postMessage(msg, "*");
+  const request = (method, params) => new Promise((resolve, reject) => {
+    const id = nextId++;
+    pending.set(id, { resolve, reject });
+    send({ jsonrpc: "2.0", id, method, params });
+  });
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const label = { awaiting_approval: "needs your OK", in_progress: "Santa is on it", approved: "queued", needs_human: "needs a human" };
+
+  function render(data) {
+    if (!data || !data.stats) return;
+    document.getElementById("org").textContent = data.owner ? `· ${data.owner.org}` : "";
+    const s = data.stats;
+    const runs = (data.runs || []).map((r) => `<div class="row"><span class="dot" style="background:${esc(r.color)}">${esc(r.elf[0])}</span>
+      <span>${esc(r.elf)} → ${esc(r.action)} on ${esc(r.icon)} ${esc(r.sleigh)}</span><span class="chip ${esc(r.status)}">${esc(label[r.status] || r.status)}</span></div>`).join("");
+    const sleighs = (data.sleighs || []).map((x) => `<div class="row"><span>${esc(x.icon)} <b>${esc(x.name)}</b></span>
+      <span class="muted">${esc(x.riders.join(", ") || "nobody")}</span><span class="chip ${x.status === "paused" ? "needs_human" : "done"}">${x.needsRotation ? "rotate password" : esc(x.status)}</span></div>`).join("");
+    document.getElementById("root").outerHTML = `<div id="root">
+      <div class="k"><div class="kp hero"><b>${s.passwordsSharedWithPeople}</b><span>passwords handed to people</span></div>
+        <div class="kp"><b>${s.runsDone}</b><span>runs done</span></div>
+        <div class="kp"><b>${s.pendingApprovals}</b><span>waiting for you</span></div>
+        <div class="kp"><b>${s.elvesActive}</b><span>elves</span></div></div>
+      <h2>Sleighs</h2>${sleighs}<h2>Recent runs</h2>${runs || '<div class="muted">No runs yet.</div>'}
+      <p class="${data.auditOk ? "ok" : "muted"}">${data.auditOk ? "✓ Audit log checked twice: intact" : "Audit log needs attention"}</p></div>`;
+    send({ jsonrpc: "2.0", method: "ui/notifications/size-changed", params: { height: document.documentElement.scrollHeight } });
+  }
+
+  window.addEventListener("message", (ev) => {
+    const msg = ev.data;
+    if (!msg || msg.jsonrpc !== "2.0") return;
+    if (msg.id !== undefined && pending.has(msg.id)) {
+      const p = pending.get(msg.id); pending.delete(msg.id);
+      msg.error ? p.reject(msg.error) : p.resolve(msg.result);
+      return;
+    }
+    if (msg.method === "ui/notifications/tool-result") render(msg.params?.structuredContent);
+  });
+
+  request("ui/initialize", {
+    appInfo: { name: "secret-santa-board", version: "1.0.0" },
+    appCapabilities: {},
+    protocolVersion: "2026-01-26",
+  }).then(() => send({ jsonrpc: "2.0", method: "ui/notifications/initialized", params: {} })).catch(() => {});
+</script>
+</body>
+</html>
