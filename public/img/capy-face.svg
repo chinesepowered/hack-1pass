@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Secret Santa">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f8a5b"/><stop offset="1" stop-color="#0f5a3a"/></linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a4174"/><stop offset="1" stop-color="#14213d"/></linearGradient>
     <radialGradient id="fur" cx="0.42" cy="0.3" r="0.85"><stop offset="0" stop-color="#d9a06a"/><stop offset="0.7" stop-color="#b47843"/><stop offset="1" stop-color="#9a6234"/></radialGradient>
     <linearGradient id="hat" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#d9263f"/><stop offset="1" stop-color="#ff5d70"/></linearGradient>
   </defs>

@@ -4,6 +4,8 @@
 // Carols: "Jingle Bells" (Pierpont, 1857) and "We Wish You a Merry Christmas" (traditional),
 // both in the public domain.
 
+import { icon } from "./icons.js";
+
 const LS_SFX = "ss-sfx";
 const LS_MUSIC = "ss-music";
 let ctx = null;
@@ -165,6 +167,33 @@ export const SFX = {
     }
     bell(c, d, t + 1.6, 1568, { gain: 0.06, decay: 1.8, bright: 0.5 });
   },
+  /** Santa's postmark hits the envelope: a soft rubber-stamp thump and a paper slap. */
+  stamp(c, d, t) {
+    const o = c.createOscillator();
+    o.type = "sine";
+    o.frequency.setValueAtTime(150, t);
+    o.frequency.exponentialRampToValueAtTime(55, t + 0.09);
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.42, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+    o.connect(g).connect(d);
+    o.start(t);
+    o.stop(t + 0.18);
+    const n = c.createBufferSource();
+    n.buffer = noise(c);
+    const bp = c.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.value = 1400;
+    bp.Q.value = 0.8;
+    const ng = c.createGain();
+    ng.gain.setValueAtTime(0.0001, t);
+    ng.gain.exponentialRampToValueAtTime(0.22, t + 0.004);
+    ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+    n.connect(bp).connect(ng).connect(d);
+    n.start(t);
+    n.stop(t + 0.08);
+  },
   /** A spare key appears: a magic sparkle. */
   sparkle(c, d, t) {
     [2093, 2637, 3136, 4186].forEach((f, i) => bell(c, d, t + i * 0.075, f, { gain: 0.08, decay: 1.1, bright: 0.6 }));
@@ -245,15 +274,18 @@ export function stopMusic() {
   musicGain = null;
 }
 
-/** Wires the header toggles: 🔔 sound effects and 🎵 carols. */
+/** Wires the header toggles: sleigh bells (sound effects) and music-box carols. */
 export function soundControls(container) {
   if (!container) return;
-  container.innerHTML = `<button class="btn sm ghost tog" data-tog="sfx" title="Sleigh bells and chimes"></button>
-    <button class="btn sm ghost tog" data-tog="music" title="Music-box carols"></button>`;
+  container.innerHTML = `<button class="btn sm tog" data-tog="sfx" title="Sleigh bells and chimes"></button>
+    <button class="btn sm tog" data-tog="music" title="Music-box carols"></button>`;
   const paint = () => {
-    container.querySelector('[data-tog="sfx"]').innerHTML = prefs.sfx ? '🔔<span class="lbl"> Bells on</span>' : '🔕<span class="lbl"> Bells off</span>';
-    container.querySelector('[data-tog="music"]').innerHTML = prefs.music ? '🎵<span class="lbl"> Carols on</span>' : '🎵<span class="lbl"> Carols off</span>';
-    container.querySelectorAll(".tog").forEach((b) => b.classList.toggle("on", prefs[b.dataset.tog]));
+    const sfx = container.querySelector('[data-tog="sfx"]');
+    const music = container.querySelector('[data-tog="music"]');
+    sfx.innerHTML = `${icon(prefs.sfx ? "bell" : "bellOff", 15)}<span class="lbl">Bells ${prefs.sfx ? "on" : "off"}</span>`;
+    music.innerHTML = `${icon("music", 15)}<span class="lbl">Carols ${prefs.music ? "on" : "off"}</span>`;
+    sfx.setAttribute("aria-pressed", String(prefs.sfx));
+    music.setAttribute("aria-pressed", String(prefs.music));
   };
   container.addEventListener("click", (e) => {
     const b = e.target.closest("[data-tog]");

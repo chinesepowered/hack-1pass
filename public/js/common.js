@@ -1,4 +1,5 @@
 // Shared helpers for the Secret Santa pages. No framework, no build step.
+import { icon } from "./icons.js";
 
 export const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -40,19 +41,20 @@ export function clock(iso) {
   return new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
 }
 
-export function avatar(name, color, size = "", hat = "elfhat") {
-  return `<span class="avatar ${size} ${hat}" style="background:${esc(color)}">${esc((name || "?").slice(0, 1).toUpperCase())}</span>`;
+function isLight(hex) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(String(hex ?? ""));
+  if (!m) return false;
+  const n = parseInt(m[1], 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  return 0.299 * r + 0.587 * g + 0.114 * b > 165;
+}
+
+export function avatar(name, color, size = "") {
+  return `<span class="avatar ${size} ${isLight(color) ? "light" : ""}" style="--c:${esc(color)}" aria-hidden="true">${esc((name || "?").slice(0, 1).toUpperCase())}</span>`;
 }
 
 export const CAPY = "/assets/img/capy-face.svg";
-export const capy = (cls = "capy-ava") => `<img class="${cls}" src="${CAPY}" alt="Santa">`;
-
-/** A string of twinkling Christmas lights. */
-export function stringLights(el, n) {
-  if (!el) return;
-  const count = n ?? Math.max(14, Math.round(el.clientWidth / 34));
-  el.innerHTML = Array.from({ length: count }, () => '<span class="bulb"></span>').join("");
-}
+export const capy = (cls = "capy-ava") => `<img class="${cls}" src="${CAPY}" alt="">`;
 
 /** "13 sleeps till Christmas" */
 export function sleepsTillChristmas(now = new Date()) {
@@ -60,50 +62,51 @@ export function sleepsTillChristmas(now = new Date()) {
   const xmas = new Date(y, 11, 25);
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const days = Math.round((xmas - today) / 86400000);
-  if (days === 0) return "🎄 Merry Christmas!";
-  if (days === 1) return "🎄 1 sleep till Christmas";
-  return `🎄 ${days} sleeps till Christmas`;
+  if (days === 0) return "Merry Christmas!";
+  if (days === 1) return "1 sleep till Christmas";
+  return `${days} sleeps till Christmas`;
 }
 
-export function toast(msg, tone = "") {
+export function toast(msg, tone = "", ico = tone === "bad" ? "alert" : "check") {
   let wrap = document.querySelector(".toast-wrap");
   if (!wrap) {
     wrap = document.createElement("div");
     wrap.className = "toast-wrap";
+    wrap.setAttribute("role", "status");
     document.body.appendChild(wrap);
   }
   const t = document.createElement("div");
   t.className = `toast ${tone}`;
-  t.textContent = msg;
+  t.innerHTML = `${icon(ico, 18)}<span></span>`;
+  t.querySelector("span").textContent = msg;
   wrap.appendChild(t);
   setTimeout(() => t.remove(), 4200);
 }
 
-/** Run status -> stepper. Shared by the dashboard and the elf portal. */
+/** The route a letter takes. Shared by the dashboard and the elf portal. */
 export function stepper(run) {
   const s = run.status;
   const needsApproval = run.approval?.required;
   const order = ["asked", "checked", "approved", "bot", "done"];
   const labels = {
-    asked: "Wished",
+    asked: "Posted",
     checked: "Checked",
     approved: needsApproval ? "Owner OK" : "Auto OK",
     bot: "Santa",
     done: s === "failed" ? "Failed" : s === "needs_human" ? "Needs a human" : "Delivered",
   };
   const icons = {
-    asked: "📝",
-    checked: "🛡",
-    approved: "👍",
-    bot: `<img class="capy-mini" src="/assets/img/capy-face.svg" alt="">`,
-    done: s === "needs_human" ? "🙋" : s === "failed" ? "!" : "🎁",
+    asked: icon("mail", 12),
+    checked: icon("shield", 12),
+    approved: icon("check", 12),
+    bot: `<img class="capy-mini" src="${CAPY}" alt="">`,
+    done: s === "needs_human" ? icon("hand", 12) : s === "failed" ? icon("x", 12) : icon("gift", 12),
   };
   let reached = 0;
   let mode = "on";
   let stopAt = -1;
   switch (s) {
     case "denied":
-      reached = 0; stopAt = 1; break;
     case "blocked":
       reached = 0; stopAt = 1; break;
     case "awaiting_approval":
@@ -121,12 +124,15 @@ export function stepper(run) {
     case "needs_human":
       reached = 3; stopAt = 4; break;
   }
+  if (stopAt === 1) icons.checked = icon("x", 12);
+  if (stopAt === 2) icons.approved = icon("x", 12);
   return `<div class="steps">${order
     .map((k, i) => {
       let cls = "";
       if (i <= reached) cls = "on";
+      if (k === "done" && s === "done") cls = "on done";
       if (i === reached + 1 && (mode === "wait" || mode === "now") && stopAt < 0) cls = mode;
-      if (i === stopAt) cls = "stop";
+      if (i === stopAt) cls = s === "needs_human" ? "wait" : "stop";
       return `<span class="step ${cls}"><span class="b">${icons[k]}</span>${esc(labels[k])}</span>`; // icons are trusted markup
     })
     .join("")}</div>`;
@@ -135,20 +141,31 @@ export function stepper(run) {
 export const STATUS = {
   denied: ["Refused", "bad"],
   blocked: ["Blocked", "bad"],
-  awaiting_approval: ["Needs your OK", "warn"],
-  approved: ["Queued for Santa", "bot"],
-  in_progress: ["Santa is on it", "bot"],
-  done: ["Delivered 🎁", "good"],
+  awaiting_approval: ["Waiting for your OK", "warn"],
+  approved: ["With Santa", "bot"],
+  in_progress: ["Out for delivery", "bot"],
+  done: ["Delivered", "good"],
   failed: ["Failed", "bad"],
   needs_human: ["Needs a human", "warn"],
   rejected: ["Declined", "bad"],
   cancelled: ["Cancelled", ""],
 };
 
-export function statusChip(status) {
-  const [label, tone] = STATUS[status] ?? [status, ""];
-  return `<span class="chip ${tone}">${esc(label)}</span>`;
+/** A status as an ink stamp. The elf sees "Waiting for an OK" instead of "your OK". */
+export function statusChip(status, { elf = false } = {}) {
+  let [label, tone] = STATUS[status] ?? [status, ""];
+  if (elf && status === "awaiting_approval") label = "Waiting for an OK";
+  return `<span class="ink ${tone}">${esc(label)}</span>`;
 }
+
+/** The server labels activity with an emoji; the UI draws its own icon for each. */
+const ACT_ICONS = {
+  "🚫": "x", "📨": "mail", "✅": "check", "🛷": "sleigh", "👍": "check", "✋": "hand", "📲": "bot",
+  "🎅": "sleigh", "🎁": "gift", "⚠️": "alert", "🔁": "refresh", "🔄": "refresh", "🧝": "userPlus",
+  "🎟️": "key", "⏸️": "pause", "▶️": "play", "🎄": "tree", "🛡️": "shield", "🔔": "bell", "📭": "inbox",
+  "🙋": "hand", "🗝️": "key", "🧹": "check", "🔐": "lock",
+};
+export const actIcon = (emoji) => ACT_ICONS[emoji] ?? "star";
 
 export function listen(url, handlers) {
   let es;
@@ -174,4 +191,41 @@ export function debounce(fn, ms) {
     clearTimeout(t);
     t = setTimeout(() => fn(...a), ms);
   };
+}
+
+/**
+ * Keyed list update: only envelopes whose markup changed are replaced, new ones slide in,
+ * and nothing that stayed the same re-animates. `items` is [{ key, html }].
+ */
+export function patchList(container, items, { enterClass = "enter" } = {}) {
+  const existing = new Map([...container.children].filter((el) => el.dataset.key).map((el) => [el.dataset.key, el]));
+  const keep = new Set();
+  const first = existing.size === 0;
+  let prev = null;
+  const created = [];
+  for (const { key, html } of items) {
+    keep.add(key);
+    let el = existing.get(key);
+    if (!el || el._html !== html) {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = html.trim();
+      const fresh = tmp.firstElementChild;
+      fresh.dataset.key = key;
+      fresh._html = html;
+      if (el) el.replaceWith(fresh);
+      else {
+        if (!first) fresh.classList.add(enterClass);
+        created.push(fresh);
+      }
+      el = fresh;
+    }
+    const want = prev ? prev.nextElementSibling : container.firstElementChild;
+    if (want !== el) container.insertBefore(el, want);
+    prev = el;
+  }
+  for (const [key, el] of existing) if (!keep.has(key)) el.remove();
+  [...container.children].forEach((el) => {
+    if (!el.dataset.key) el.remove();
+  });
+  return created;
 }

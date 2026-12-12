@@ -13,3 +13,4 @@ __pycache__/
 # local-only settings (Claude Code + Impeccable)
 .claude/settings.local.json
 .impeccable/config.local.json
+.impeccable/review/

@@ -30,11 +30,13 @@ export function scenarioRouter(o: { santa: SecretSanta; vault: DemoVault; sites:
     res.json({ ok: true });
   });
 
+  const keyIcon =
+    '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l2.5 2.5M14 9l2 2"/></svg>';
   const sharePage = (body: string) => `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Spare key · Secret Santa</title>
-<link rel="icon" href="/assets/img/capy-face.svg"><link rel="stylesheet" href="/assets/css/theme.css"></head><body class="share-page"><main class="share-card snowcap">
-<img class="capy-bob" src="/assets/img/capy-claus.svg" alt="Capy Claus" style="width:96px;float:right;margin:-6px -6px 0 8px">
-<div class="share-badge">🗝️ One-time spare key</div>${body}
+<link rel="icon" href="/assets/img/capy-face.svg"><link rel="stylesheet" href="/assets/css/theme.css"></head><body class="share-page"><main class="share-card">
+<img class="mascot" src="/assets/img/capy-claus.svg" alt="Capy Claus">
+<div class="share-badge">${keyIcon}One-time spare key</div>${body}
 <p class="fineprint">Demo stand-in. In live mode this page is a real 1Password share link: it opens once, only for the
 email it was shared with, and expires after an hour.</p></main></body></html>`;
 

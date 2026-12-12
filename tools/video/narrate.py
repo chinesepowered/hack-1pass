@@ -83,6 +83,11 @@ def music() -> None:
     CACHE.mkdir(exist_ok=True)
     h = hashlib.sha256(json.dumps([MUSIC_PROMPT, length_ms]).encode()).hexdigest()[:16]
     cached = CACHE / f"music-{h}.mp3"
+    reuse = os.environ.get("MUSIC_FILE")  # reuse a track you already have instead of composing a new one
+    if reuse:
+        cached = Path(reuse)
+        if not cached.exists():
+            sys.exit(f"MUSIC_FILE not found: {reuse}")
     if not cached.exists():
         print(f"composing {length_ms / 1000:.0f}s of music ...", flush=True)
         with httpx.Client(timeout=600) as client:

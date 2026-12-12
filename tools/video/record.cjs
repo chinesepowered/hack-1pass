@@ -14,36 +14,46 @@ const OUT = path.join(__dirname, "out");
 const FPS = 30;
 const AUDIO_DELAY = 0.35; // narration starts this long after a scene begins
 const TAIL = 0.75; // breathing room after the narration ends
-const narration = Object.fromEntries(
-  JSON.parse(fs.readFileSync(path.join(OUT, "narration.json"), "utf8")).scenes.map((s) => [s.id, s]),
-);
+let narration = null; // scene id -> { say, duration }, from out/narration.json (loaded when recording)
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const api = (p, body) =>
   fetch(BASE + p, { method: body ? "POST" : "GET", headers: body ? { "content-type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined }).then((r) => r.json());
 
-const CARDS = {
-  title: `<div class="scene"><img class="mascot capy-bob" src="/assets/img/capy-claus.svg" alt=""><h1>Secret Santa</h1>
-    <div class="tagline">Share access, not passwords.</div><div class="starring">starring Capy Claus 🎄</div>
-    <div class="sponsors"><span>🔐 1Password</span><span>🎅 Grok Bot</span></div></div>`,
-  problem: `<div class="scene"><h2>Shared logins leak.</h2>
-    <div class="chat"><div class="bubble"><small>Pip · bakery team chat</small>what's the password for the bakery account again?</div>
-    <div class="bubble me"><small>Mrs. Claus</small>Gingerbread2024! please don't share it 🙏</div></div>
-    <div class="pains"><div class="pain"><b>Everyone keeps it</b>Anyone who ever saw it can still sign in.</div>
-    <div class="pain"><b>Nobody rotates it</b>Volunteers leave. The password stays the same.</div>
-    <div class="pain"><b>Now AI wants it</b>Pasting it into an agent is the same leak, with a new member.</div></div></div>`,
-  solution: `<div class="scene"><h2>Share access, not passwords.</h2>
-    <div class="flow"><div class="box"><span class="ic">🧝</span>Your team asks</div><div class="arr">➜</div>
-    <div class="box"><img src="/assets/img/capy-face.svg" alt="" style="width:62px;height:62px;border-radius:16px;display:block;margin:0 auto 10px">Your Grok Bot, Capy Claus, signs in with 1Password</div><div class="arr">➜</div>
-    <div class="box"><span class="ic">🔒</span>Nobody sees the password, not even the AI</div></div></div>`,
-  architecture: `<div class="scene"><img class="diagram" src="/assets/img/architecture.svg" alt=""></div>`,
-  close: `<div class="scene"><img class="mascot sm capy-bob" src="/assets/img/capy-claus.svg" alt=""><h1>Secret Santa</h1>
-    <div class="tagline">Your team gets the access. Capy Claus keeps the secrets.</div>
-    <div class="sponsors"><span>🔐 1Password</span><span>🎅 Grok Bot</span></div>
-    <p class="lead">Merry Christmas! 🎄 Try it: pnpm install &amp;&amp; pnpm demo</p></div>`,
-};
+// Scene cards are airmail envelopes in the app's own post office style; icons and the postmark
+// come from the app's icon module so the cards and the UI share one drawing.
+let CARDS = null;
+async function buildCards() {
+  const { icon, postmark } = await import(require("node:url").pathToFileURL(path.join(__dirname, "../../public/js/icons.js")).href);
+  const stamp = `<div class="big-stamp-wrap"><div class="perf"></div><div class="art"><small>1¢</small><img src="/assets/img/capy-face.svg" alt=""><b>NORTH POLE</b></div></div>`;
+  const mark = postmark("2026-12-24T09:00:00", { label: "POSTED" });
+  const delivered = postmark("2026-12-24T09:01:00", { label: "DELIVERED" });
+  const sponsors = `<div class="sponsors"><span>${icon("lock", 28)}1Password</span><span>${icon("bot", 28)}Grok Bot</span></div>`;
+  const arrow = `<div class="arr">${icon("arrow", 58)}</div>`;
+  return {
+    title: `<div class="envelope">${stamp}${mark}<div class="scene"><img class="mascot" src="/assets/img/capy-claus.svg" alt="">
+      <h1 class="word">Secret Santa</h1><p class="tagline">Share access, not passwords.</p>
+      <div class="starring">starring Capy Claus</div>${sponsors}</div></div>`,
+    problem: `<div class="envelope"><span class="rts big">Leaked</span><div class="scene"><h2>Shared logins leak.</h2>
+      <div class="chat"><div class="bubble"><small>Pip · bakery team chat</small>what's the password for the bakery account again?</div>
+      <div class="bubble me"><small>Mrs. Claus</small>Gingerbread2024! please don't share it 🙏</div></div>
+      <div class="pains"><div class="pain"><b>Everyone keeps it</b>Anyone who ever saw it can still sign in.</div>
+      <div class="pain"><b>Nobody rotates it</b>Volunteers leave. The password stays the same.</div>
+      <div class="pain"><b>Now AI wants it</b>Pasting it into an agent is the same leak, with a new member.</div></div></div></div>`,
+    solution: `<div class="envelope">${stamp}${delivered}<div class="scene"><h2>Share access, not passwords.</h2>
+      <div class="flow"><div class="box"><span class="disc">${icon("mail", 50)}</span>Your team writes to Santa</div>${arrow}
+      <div class="box"><span class="disc red"><img src="/assets/img/capy-face.svg" alt=""></span>Capy Claus, your Grok Bot, signs in with 1Password</div>${arrow}
+      <div class="box"><span class="disc pine">${icon("lock", 50)}</span>Nobody sees the password, not even the AI</div></div></div></div>`,
+    architecture: `<div class="envelope arch"><div class="scene"><img class="diagram" src="/assets/img/architecture.svg" alt=""></div></div>`,
+    close: `<div class="envelope">${stamp}${mark}<div class="scene"><img class="mascot sm" src="/assets/img/capy-claus.svg" alt="">
+      <h1 class="word sm">Secret Santa</h1><p class="tagline">Your team gets the access. Capy Claus keeps the secrets.</p>
+      ${sponsors}<p class="lead">Merry Christmas! Try it: <code>pnpm install &amp;&amp; pnpm demo</code></p></div></div>`,
+  };
+}
 
-(async () => {
+async function main() {
+  narration = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(OUT, "narration.json"), "utf8")).scenes.map((s) => [s.id, s]));
+  CARDS = await buildCards();
   await api("/api/demo/reset", {});
   await api("/api/demo/captcha", { site: "snowpost", on: false });
 
@@ -129,7 +139,10 @@ const CARDS = {
         for (const r of (await api("/api/workshop/state")).runs) {
           const before = seenStatus.get(r.id);
           if (before !== r.status) {
-            if (r.status === "done") cue("jingle");
+            if (r.status === "done") {
+              cue("stamp");
+              cue("jingle");
+            }
             else if (r.status === "awaiting_approval" || r.status === "needs_human") cue("chime");
             else if (r.status === "blocked" || r.status === "denied") cue("nope");
             seenStatus.set(r.id, r.status);
@@ -188,8 +201,6 @@ const CARDS = {
 
   await scene("post", async (at) => {
     await card("");
-    await at(0.3);
-    await fly(13);
     await at(0.9);
     await elf.locator("textarea").pressSequentially("Gingerbread drop this Saturday at 10am! 🍪 First 50 boxes get a free candy cane.", { delay: 22 });
     await at(4.2);
@@ -316,7 +327,11 @@ const CARDS = {
   console.log(`sound cues: ${events.map((e) => `${e.sfx}@${e.t.toFixed(1)}`).join(" ")}`);
   console.log(`recorded ${total.toFixed(1)}s (${written} frames)`);
   await browser.close();
-})().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+}
+
+module.exports = { buildCards };
+if (require.main === module)
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });

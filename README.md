@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/img/logo.svg" width="96" alt="Secret Santa logo">
+  <img src="public/img/capy-claus.svg" width="150" alt="Capy Claus, the Secret Santa mascot: a capybara in a Santa hat">
 </p>
 
 <h1 align="center">Secret Santa</h1>
@@ -23,6 +23,10 @@
 ## What it is
 
 Secret Santa lets a team use shared accounts, like the bakery's social account or the supplier portal, without anyone on the team ever holding the password. Team members ("elves") ask for an action in a simple portal. Secret Santa checks their permissions, screens the request for prompt injection, gets the owner's OK when the rules say so, and then hands the job to the owner's **Grok Bot**. The Bot signs in through its **1Password** connection, does exactly that one task in its own browser and reports back. Remove someone and their access ends instantly, with zero passwords to change, because they never had one.
+
+It runs like a North Pole post office, starring **Capy Claus**, our capybara Santa: every request is a letter to Santa, and every result comes back postmarked.
+
+> **Verified live.** The core move already works on a real account: our own Grok Bot, connected to our 1Password account, opened a practice login page, and 1Password filled and submitted the login in the Bot's browser ("Logged In Successfully"). The password never appeared in the chat. Secret Santa wraps that sign-in in permissions, approvals, screening and an audit trail, so a whole team can use it safely.
 
 ## The problem
 
@@ -69,6 +73,17 @@ A shared password vault helps with storage, but everyone with access can still c
 </tr>
 </table>
 
+### The look: a North Pole post office
+
+The interface is designed so a judge can read the whole story at a glance, and every piece of Christmas decoration also carries meaning:
+
+- **Shared accounts are postage stamps**, and **requests are envelopes** addressed from an elf, with the account's stamp in the corner.
+- **Stamp gold** means "waiting for your OK". The waiting letter always sits first in the mailbag, with its Approve button.
+- An **airmail border** means the letter is in Santa's hands. A **red North Pole postmark** strikes the stamp the moment Santa delivers, and the sleigh crosses the top bar.
+- A blocked request gets a **"Return to sender"** stamp. A removed elf's portal says the same.
+- The **receipt** at the top keeps the score: passwords sent by post, deliveries, what's waiting on you, password changes avoided.
+- Sounds are synthesized in the browser (sleigh bells, a rubber-stamp thump, music-box carols in the public domain), with Bells and Carols toggles in the top bar.
+
 ## Built with our sponsors
 
 | Sponsor | Feature | How Secret Santa uses it | Code |
@@ -93,7 +108,7 @@ Secret Santa is built on one idea that 1Password makes possible: **access can be
 
 **2. The SDK makes 1Password the source of truth, without reading secrets.** `listDelegableLogins()` walks `vaults.list()` and `items.list()` and keeps Login items tagged `secret-santa`: titles, URLs, vault and `updatedAt`. It reads no field values. It also checks something real: Grok Bot can only sign in with logins in the **Personal/Private** vault, so the dashboard warns you if a tagged login lives somewhere else. When a sleigh is flagged for rotation, Secret Santa notices that the item's `updatedAt` changed in 1Password and clears the flag. Again, metadata only.
 
-**3. Spare keys use 1Password item sharing.** Sometimes a human really has to sign in: a CAPTCHA, single sign-on, a phone prompt. Instead of a group-chat paste, the owner presses one button and `createSpareKey()` calls `items.shares.getAccountPolicy`, `validateRecipients` and `create` with `oneTimeOnly: true`, `expireAfter: OneHour` and the elf's email as the only allowed recipient. It **fails closed**: if the account doesn't allow email-restricted links, no link is made. The link goes to that elf only, never to the Bot, and the sleigh is flagged for a password change. The dashboard's hero number, "Passwords handed to people", counts exactly these.
+**3. Spare keys use 1Password item sharing.** Sometimes a human really has to sign in: a CAPTCHA, single sign-on, a phone prompt. Instead of a group-chat paste, the owner presses one button and `createSpareKey()` calls `items.shares.getAccountPolicy`, `validateRecipients` and `create` with `oneTimeOnly: true`, `expireAfter: OneHour` and the elf's email as the only allowed recipient. It **fails closed**: if the account doesn't allow email-restricted links, no link is made. The link goes to that elf only, never to the Bot, and the sleigh is flagged for a password change. The receipt line at the top of the dashboard, "Passwords sent by post", counts exactly these.
 
 **4. No plaintext secrets anywhere.** Secret Santa's own secrets (owner key, MCP token, routine key, Grok API key, session secret) are `op://` references in `.env`, resolved at boot with `secrets.resolve()`. Desktop-app auth (`DesktopAuth`) is the recommended mode, because only it can list your Private vault. A service account works for shared vaults. Elf passes and tokens come from `Secrets.generatePassword`, and the demo uses that real generator too.
 
@@ -205,4 +220,4 @@ test/               vitest suites, including end to end over MCP
 
 ---
 
-<p align="center">Made for the holidays with 1Password and Grok Bot. 🎄 Your team gets the access. Santa keeps the secrets.</p>
+<p align="center"><img src="public/img/capy-face.svg" width="44" alt=""><br>Made for the holidays with 1Password and Grok Bot.<br><b>Your team gets the access. Capy Claus keeps the secrets.</b></p>

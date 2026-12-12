@@ -8,90 +8,115 @@
   <link rel="stylesheet" href="/assets/css/theme.css">
   <style>
     body { overflow: hidden; }
-    .stage { position: relative; z-index: 1; display: grid; grid-template-columns: 430px 1fr; gap: 24px; padding: 30px 26px 26px; height: 100vh; }
-    body.captions .stage { height: calc(100vh - 118px); }
-    .lane { display: grid; grid-template-rows: auto 1fr; gap: 10px; min-height: 0; }
-    .lane-label { display: flex; align-items: center; gap: 10px; color: #fff; font-family: var(--display); font-size: 28px; line-height: 1; text-shadow: 0 2px 0 rgba(0,0,0,.25); }
-    .lane-label .tag { font-family: var(--font); font-size: 13px; font-weight: 800; opacity: .85; }
-    .lane-label img { width: 30px; height: 30px; border-radius: 9px; box-shadow: 0 0 0 2px #fff; }
-    .phone { border-radius: 40px; padding: 12px; background: linear-gradient(160deg, #ffffff, #f1e4e6); box-shadow: 0 30px 60px rgba(60,0,10,.5), inset 0 0 0 2px #fff; min-height: 0; display: grid; }
-    .phone iframe { width: 100%; height: 100%; border: 0; border-radius: 30px; background: var(--red-2); }
-    .screen { border-radius: 20px; overflow: hidden; box-shadow: 0 30px 60px rgba(60,0,10,.45), 0 0 0 6px #fff; min-height: 0; display: grid; }
-    .screen iframe { width: 100%; height: 100%; border: 0; background: var(--red-2); }
-    #site { position: absolute; right: 40px; top: 104px; width: 760px; height: 640px; z-index: 20; display: grid; grid-template-rows: 42px 1fr;
-      border-radius: 16px; overflow: hidden; box-shadow: 0 40px 90px rgba(40,0,8,.6), 0 0 0 6px #fff;
-      transform: translateX(125%) rotate(2deg); transition: transform .55s cubic-bezier(.2,.8,.2,1); background: #fff; }
-    #site.show { transform: translateX(0) rotate(0); }
-    #site .bar { display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #f1e4e6; color: #333; font-size: 13px; }
+    .stage { position: relative; z-index: 1; display: grid; grid-template-columns: 430px 1fr; gap: 26px; padding: 26px 28px 28px; height: 100vh; }
+    body.captions .stage { height: calc(100vh - 112px); }
+    .lane { display: grid; grid-template-rows: auto 1fr; gap: 12px; min-height: 0; }
+    .lane-label { display: flex; align-items: baseline; gap: 12px; min-width: 0; color: #fff; white-space: nowrap; }
+    .lane-label b { font: 800 26px/1 var(--cond); letter-spacing: 0.07em; text-transform: uppercase; }
+    .lane-label span { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 16px; font-weight: 500; color: var(--on-red-2); }
+    .phone { min-height: 0; display: grid; padding: 12px; border-radius: 42px; background: var(--navy); box-shadow: 0 32px 60px -18px rgba(30, 0, 8, 0.75), inset 0 0 0 2px #2c4170; }
+    .phone iframe { width: 100%; height: 100%; border: 0; border-radius: 31px; background: var(--red-shell); }
+    .screen { min-height: 0; display: grid; padding: 8px; border-radius: 18px; background: var(--navy); box-shadow: 0 32px 60px -18px rgba(30, 0, 8, 0.75), inset 0 0 0 2px #2c4170; }
+    .screen iframe { width: 100%; height: 100%; border: 0; border-radius: 11px; background: var(--red-shell); }
+
+    /* a third-party website sliding in: plain browser chrome, deliberately not in our style */
+    #site { position: absolute; right: 44px; top: 108px; z-index: 20; display: grid; grid-template-rows: 42px 1fr; width: 760px; height: 640px;
+      border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 40px 80px -20px rgba(20, 0, 6, 0.8), 0 0 0 1px rgba(20, 33, 61, 0.25);
+      transform: translateX(125%) rotate(2deg); transition: transform 0.55s var(--ease-out); }
+    #site.show { transform: none; }
+    #site .bar { display: flex; align-items: center; gap: 8px; padding: 0 14px; color: #333; font-size: 13px; background: #eef1f6; border-bottom: 1px solid #dde2ec; }
     #site .bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; display: inline-block; }
     #site .bar i:nth-child(2) { background: #febc2e; } #site .bar i:nth-child(3) { background: #28c840; }
-    #site .url { margin-left: 10px; flex: 1; background: #fff; border-radius: 8px; padding: 4px 10px; color: #555; font-family: var(--mono); font-size: 12px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    #site .url { flex: 1; margin-left: 10px; padding: 4px 10px; border-radius: 7px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #555; font-family: var(--mono); font-size: 12px; background: #fff; }
     #site iframe { width: 100%; height: 100%; border: 0; }
-    #caption { position: absolute; left: 50%; bottom: 34px; transform: translate(-50%, 20px); max-width: 1640px; padding: 12px 26px; border-radius: 18px;
-      background: linear-gradient(180deg, #a5101f, #7e0a19); color: #fff; border: 3px solid var(--gold-2); font-size: 24px; font-weight: 800; line-height: 1.32; text-align: center;
-      opacity: 0; transition: opacity .3s ease, transform .3s ease; z-index: 60; box-shadow: 0 16px 40px rgba(40,0,8,.55); }
+
+    #caption { position: absolute; left: 50%; bottom: 30px; z-index: 60; max-width: 1620px; padding: 13px 28px 14px; transform: translate(-50%, 16px);
+      font-size: 25px; font-weight: 600; line-height: 1.32; text-align: center; color: #fff; opacity: 0;
+      border: 5px solid transparent; border-radius: 12px; background: linear-gradient(var(--navy), var(--navy)) padding-box, var(--airmail) border-box;
+      box-shadow: 0 20px 40px -16px rgba(20, 0, 6, 0.8); transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out); }
     #caption.show { opacity: 1; transform: translate(-50%, 0); }
-    body.captions #caption { bottom: 18px; }
-    #ring { position: absolute; z-index: 25; border: 4px solid var(--gold-2); border-radius: 18px; box-shadow: 0 0 0 7px rgba(255,211,107,.35), 0 0 46px rgba(255,211,107,.6);
-      pointer-events: none; opacity: 0; transition: all .35s ease; }
+    body.captions #caption { bottom: 20px; }
+    #ring { position: absolute; z-index: 25; pointer-events: none; opacity: 0; border: 4px solid var(--gold); border-radius: 14px;
+      box-shadow: 0 0 0 5px rgba(242, 178, 51, 0.3), 0 14px 30px -8px rgba(20, 0, 6, 0.55); transition: all 0.35s var(--ease-out); }
     #ring.show { opacity: 1; }
-    #card { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity .6s ease;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.08' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M30 18v24M18 30h24M21 21l18 18M39 21 21 39'/%3E%3Cpath d='M118 92v20M108 102h20M111 95l14 14M125 95l-14 14'/%3E%3C/g%3E%3C/svg%3E"),
-        radial-gradient(1100px 650px at 50% 0%, #ee4255, transparent 65%), linear-gradient(180deg, #b8162b, #7e0a19); }
+
+    /* scene cards: an airmail envelope on the red counter */
+    #card { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; padding: 70px 90px 150px; opacity: 0; pointer-events: none;
+      background: linear-gradient(180deg, var(--red-shell), var(--red-shell-2)); transition: opacity 0.6s var(--ease-out); }
     #card.show { opacity: 1; }
     body.carding #snow { z-index: 45; }
     body.carding .flyover { z-index: 47; }
-    .stage-lights { position: absolute; top: -4px; left: 0; right: 0; height: 26px; z-index: 35; }
-    body.carding .stage-lights { z-index: 46; }
-    .drift { z-index: 50; height: 90px; background-size: 1400px 90px; }
-    .scene { width: min(1500px, 90vw); display: grid; gap: 24px; justify-items: center; text-align: center; color: #fff; }
-    .scene .mascot { width: 320px; filter: drop-shadow(0 26px 40px rgba(40,0,8,.45)); }
-    .scene .mascot.sm { width: 240px; }
-    .scene h1 { font-family: var(--display); font-size: 120px; margin: 0; line-height: .9; text-shadow: 0 6px 0 rgba(0,0,0,.25); }
-    .scene h2 { font-family: var(--display); font-size: 80px; margin: 0; line-height: 1; text-shadow: 0 5px 0 rgba(0,0,0,.25); }
-    .scene .lead { font-size: 30px; font-weight: 800; margin: 0; opacity: .95; }
-    .scene .tagline { font-size: 42px; font-weight: 900; color: #fff; background: #fff; color: var(--red-2); padding: 6px 22px; border-radius: 999px; box-shadow: 0 8px 20px rgba(40,0,8,.35); }
-    .scene .starring { font-family: var(--display); font-size: 40px; color: var(--gold-2); text-shadow: 0 3px 0 rgba(0,0,0,.25); }
-    .scene .sponsors { display: flex; gap: 14px; }
-    .scene .sponsors span { font-size: 22px; font-weight: 900; padding: 10px 20px; border-radius: 999px; background: rgba(255,255,255,.16); border: 2px solid rgba(255,255,255,.5); }
-    .scene .pains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; width: 100%; text-align: left; }
-    .scene .pain { padding: 24px; border-radius: 22px; background: #fff; color: var(--text); font-size: 24px; font-weight: 700; line-height: 1.35; box-shadow: 0 16px 34px rgba(40,0,8,.35); }
-    .scene .pain b { display: block; font-family: var(--display); font-size: 38px; line-height: 1; color: var(--red-2); margin-bottom: 8px; }
-    .scene .chat { display: grid; gap: 10px; justify-items: start; width: 780px; text-align: left; }
-    .scene .bubble { padding: 14px 20px; border-radius: 22px 22px 22px 6px; background: #fff; color: var(--text); font-size: 26px; font-weight: 700; box-shadow: 0 10px 24px rgba(40,0,8,.3); }
-    .scene .bubble.me { justify-self: end; border-radius: 22px 22px 6px 22px; background: #fff3d4; }
-    .scene .bubble small { display: block; font-size: 15px; color: var(--muted); margin-bottom: 4px; font-weight: 800; }
-    .scene .flow { display: grid; grid-template-columns: 1fr 80px 1fr 80px 1fr; align-items: center; width: 100%; }
-    .scene .flow .box { padding: 30px 22px; border-radius: 24px; background: #fff; color: var(--text); font-size: 27px; font-weight: 800; line-height: 1.3; box-shadow: 0 16px 34px rgba(40,0,8,.35); }
-    .scene .flow .box .ic { font-size: 56px; display: block; margin-bottom: 10px; }
-    .scene .flow .arr { font-size: 50px; color: var(--gold-2); text-shadow: 0 3px 0 rgba(0,0,0,.25); }
-    .scene .diagram { width: 1560px; max-width: 94vw; border-radius: 28px; box-shadow: 0 40px 90px rgba(40,0,8,.55), 0 0 0 6px #fff; }
+    .flyover { top: 4px; height: 64px; }
+    .envelope { position: relative; width: 100%; height: 100%; max-width: 1680px; display: grid; place-items: center; padding: 50px 80px;
+      border: 22px solid transparent; border-radius: 18px; background: linear-gradient(#fff, #fff) padding-box, repeating-linear-gradient(-45deg, var(--red) 0 30px, #fff 30px 44px, var(--navy) 44px 74px, #fff 74px 88px) border-box;
+      box-shadow: 0 50px 90px -30px rgba(20, 0, 6, 0.85); color: var(--ink); }
+    .scene { width: 100%; display: grid; gap: 26px; justify-items: center; text-align: center; }
+    .scene .mascot { width: 300px; }
+    .scene .mascot.sm { width: 230px; }
+    .scene .word { font: 800 150px/0.9 var(--cond); letter-spacing: 0.035em; text-transform: uppercase; color: var(--red); margin: 0; }
+    .scene .word.sm { font-size: 120px; }
+    .scene h2 { margin: 0; font: 800 98px/0.95 var(--cond); letter-spacing: 0.02em; text-transform: uppercase; color: var(--navy); }
+    .scene .tagline { margin: 0; font-size: 44px; font-weight: 600; color: var(--navy); }
+    .scene .starring { display: flex; align-items: center; gap: 12px; font: italic 600 34px/1 var(--cond); color: var(--red); }
+    .scene .lead { margin: 0; font-size: 28px; font-weight: 500; color: var(--ink-2); }
+    .scene .lead code { font-size: 0.9em; padding: 3px 10px; border-radius: 6px; color: var(--navy); background: var(--paper-2); border: 1px solid var(--rule); }
+    .sponsors { display: flex; gap: 16px; }
+    .sponsors span { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px 11px; border-radius: 6px; font: 800 26px/1 var(--cond); letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--navy); border: 2.5px solid var(--navy); box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4.5px var(--navy); }
+    .sponsors span .ic { color: var(--red); }
+
+    /* a postage stamp starring Capy Claus, cancelled by a North Pole postmark */
+    .big-stamp-wrap { position: absolute; top: 26px; right: 30px; width: 150px; height: 182px; transform: rotate(3deg); filter: drop-shadow(0 3px 5px rgba(20, 33, 61, 0.3)); }
+    .big-stamp-wrap .perf { position: absolute; inset: 0; background: #fff;
+      -webkit-mask: radial-gradient(circle 5.5px, #0000 96%, #000) -7px -7px / 15.6px 15.6px, linear-gradient(#000, #000) 7px 7px / calc(100% - 14px) calc(100% - 14px) no-repeat;
+      mask: radial-gradient(circle 5.5px, #0000 96%, #000) -7px -7px / 15.6px 15.6px, linear-gradient(#000, #000) 7px 7px / calc(100% - 14px) calc(100% - 14px) no-repeat; }
+    .big-stamp-wrap .art { position: absolute; inset: 12px; display: grid; grid-template-rows: 1fr auto; justify-items: center; padding: 10px 6px 7px; border-radius: 2px; background: var(--red); border: 1.5px solid var(--navy); color: #fff; }
+    .big-stamp-wrap .art img { width: 96px; border-radius: 22px; }
+    .big-stamp-wrap .art b { font: 800 16px/1 var(--cond); letter-spacing: 0.08em; }
+    .big-stamp-wrap .art small { position: absolute; top: 6px; left: 8px; font: 800 15px/1 var(--cond); }
+    .envelope .postmark { position: absolute; top: 74px; right: 112px; width: 260px; transform: rotate(-12deg); color: var(--navy); opacity: 0.85; }
+
+    .chat { display: grid; gap: 12px; width: 820px; justify-items: start; text-align: left; }
+    .bubble { padding: 14px 22px; border-radius: 22px 22px 22px 6px; font-size: 30px; font-weight: 500; color: var(--ink); background: var(--paper-2); border: 1px solid var(--rule); }
+    .bubble.me { justify-self: end; border-radius: 22px 22px 6px 22px; background: var(--gold-tint); border-color: #f1d79a; }
+    .bubble small { display: block; margin-bottom: 4px; font-size: 16px; font-weight: 700; color: var(--ink-3); }
+    .pains { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; width: 100%; text-align: left; }
+    .pain { padding: 26px 28px; border-radius: 10px; font-size: 27px; line-height: 1.35; color: var(--ink-2); background: #fff; border: 1.5px solid var(--rule-2); }
+    .pain b { display: block; margin-bottom: 10px; font: 800 44px/1 var(--cond); letter-spacing: 0.02em; text-transform: uppercase; color: var(--red); }
+    .flow { display: grid; grid-template-columns: 1fr 90px 1fr 90px 1fr; align-items: stretch; width: 100%; }
+    .flow .box { display: grid; justify-items: center; gap: 18px; padding: 40px 26px; border-radius: 12px; font-size: 31px; font-weight: 600; line-height: 1.3; color: var(--ink); background: #fff; border: 1.5px solid var(--rule-2); }
+    .flow .box .disc { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--navy); }
+    .flow .box .disc.red { background: var(--red); }
+    .flow .box .disc.pine { background: var(--pine); }
+    .flow .box .disc img { width: 78px; border-radius: 20px; }
+    .flow .arr { display: grid; place-items: center; color: var(--red); }
+    .flow .box { align-content: center; }
+    .envelope .rts.big { position: absolute; top: 64px; right: 84px; padding: 14px 24px 12px; font-size: 58px; border-width: 5px; border-radius: 10px;
+      box-shadow: inset 0 0 0 5px #fff, inset 0 0 0 9px currentColor; transform: rotate(-9deg); background: transparent; }
+    .scene .diagram { width: 100%; max-height: 760px; object-fit: contain; }
   </style>
 </head>
 <body>
-  <canvas id="snow" data-density="120"></canvas>
+  <canvas id="snow" data-density="110"></canvas>
   <div class="stage">
     <section class="lane">
-      <div class="lane-label"><img src="/assets/img/capy-face.svg" alt="">Elf portal <span class="tag" id="elf-tag">Dasher · on their phone</span></div>
+      <div class="lane-label"><b>Elf portal</b><span id="elf-tag">Dasher · social media volunteer</span></div>
       <div class="phone"><iframe id="elf" title="Elf portal" src="/elf?as=dasher&embed=1"></iframe></div>
     </section>
     <section class="lane">
-      <div class="lane-label">🤶 Santa's workshop <span class="tag">Mrs. Claus · North Pole Bakery</span></div>
+      <div class="lane-label"><b>Santa's workshop</b><span>Mrs. Claus · North Pole Bakery</span></div>
       <div class="screen"><iframe id="workshop" title="Owner dashboard" src="/workshop?embed=1"></iframe></div>
     </section>
   </div>
   <div id="site"><div class="bar"><i></i><i></i><i></i><span class="url" id="site-url"></span></div><iframe id="site-frame" title="Website"></iframe></div>
-  <div class="lights stage-lights" id="lights" aria-hidden="true"></div>
   <div id="card"></div>
   <div id="caption"></div>
   <div id="ring"></div>
   <script type="module" src="/assets/js/snow.js"></script>
   <script type="module">
-    import { stringLights } from "/assets/js/common.js";
     import { decorate } from "/assets/js/decor.js";
-    stringLights(document.getElementById("lights"), 56);
     const video = location.search.includes("video");
-    decorate({ ornaments: false, every: video ? 0 : 30000, first: 3000, flyTime: 13 });
+    decorate({ every: video ? 0 : 30000, first: 3000, flyTime: 11 });
   </script>
   <script>
     // A small API the video recorder drives. Everything shown is the real app running in demo mode.
@@ -99,7 +124,7 @@
     window.stage = {
       elf(name) {
         document.getElementById("elf").src = `/elf?as=${encodeURIComponent(name)}&embed=1`;
-        document.getElementById("elf-tag").textContent = `${roles[name] ?? name} · on their phone`;
+        document.getElementById("elf-tag").textContent = roles[name] ?? name;
       },
       site(url) {
         document.getElementById("site-url").textContent = url.replace(/^https?:\/\//, "");

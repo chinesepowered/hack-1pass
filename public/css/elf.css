@@ -1,48 +1,89 @@
-/* Elf portal: letters to Santa */
-.elf-app { max-width: 560px; margin: 0 auto; padding: 32px 16px 110px; display: grid; gap: 26px; }
-.elf-app > .section-title { color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25); margin: 4px 4px -10px; }
-.hello { position: relative; padding: 20px 146px 20px 20px; min-height: 168px; }
-.hello h1 { margin: 0 0 6px; font-family: var(--display); font-size: 40px; line-height: 0.95; color: var(--red-2); }
-.hello p { margin: 0; color: var(--muted); font-weight: 700; }
-.hello .nopw { margin-top: 12px; padding: 8px 10px; border-radius: 12px; background: #eafaf1; color: #156b3f; font-weight: 800; font-size: 13px; }
-.xmas-line { margin-top: 8px; font-size: 13px; color: var(--red-2); font-weight: 900; }
-.hello .capy { position: absolute; right: 4px; bottom: -10px; width: 140px; filter: drop-shadow(0 10px 14px rgba(80, 0, 15, 0.3)); }
+/* Elf portal: airmail letters to Santa, and the elf's own letters coming back postmarked. */
+.elf-app { max-width: 560px; margin: 0 auto; padding: 18px 14px 40px; display: grid; gap: 16px; }
 
-.sl { padding: 18px 16px 16px; }
-.sl .head { display: flex; align-items: center; gap: 10px; }
-.sl .icon { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; font-size: 21px; background: var(--cream); border: 2px solid var(--line-strong); }
-.sl .name { font-weight: 900; font-size: 16px; }
-.sl .sub { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+.hello { position: relative; overflow: hidden; min-height: 164px; padding: 18px 136px 18px 18px; }
+.hello h1 { margin: 0 0 6px; font: 800 30px/1 var(--cond); letter-spacing: 0.01em; color: var(--navy); }
+.hello p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.hello .nopw { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; padding: 9px 11px; border-radius: var(--radius-sm); font-size: 13.5px; font-weight: 600; color: var(--pine); background: var(--pine-tint); border: 1px solid var(--pine-rule); }
+.hello .nopw .ic { margin-top: 1px; }
+.hello .xmas-line { display: flex; align-items: center; gap: 6px; margin-top: 10px; font: 700 14px/1 var(--cond); letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); }
+.hello .capy { position: absolute; right: 2px; bottom: -6px; width: 132px; }
 
-/* each action is a little airmail letter */
-.action { margin-top: 14px; padding: 14px; border-radius: 16px; border: 6px solid transparent;
-  background: linear-gradient(#fff, #fff) padding-box, repeating-linear-gradient(-45deg, var(--red) 0 10px, #fff 10px 20px, var(--green-2) 20px 30px, #fff 30px 40px) border-box; }
-.action h3 { margin: 0; font-family: var(--display); font-size: 26px; line-height: 1; color: var(--red-2); }
-.action .desc { font-size: 12.5px; color: var(--muted); font-weight: 700; margin: 4px 0 2px; }
-.action .dear { font-family: var(--display); font-size: 21px; color: var(--muted); margin: 8px 0 2px; }
-.action textarea { background: repeating-linear-gradient(180deg, #fff 0 25px, #f3d7db 25px 26px); line-height: 26px; padding-top: 5px; }
-.action .foot { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
-.action .foot .note { flex: 1; font-size: 12px; color: var(--faint); font-weight: 800; }
-.action .total { font-weight: 1000; font-size: 22px; color: var(--green); }
-.action .total.over { color: var(--gold); }
-.counter { font-size: 11.5px; color: var(--faint); font-weight: 800; text-align: right; margin-top: 4px; }
+.sl { padding: 16px; }
+.sl .head { display: flex; align-items: center; gap: 12px; }
+.sl .hd { flex: 1; min-width: 0; }
+.sl .name { font-size: 17px; font-weight: 700; }
+.sl .sub { font-size: 13px; color: var(--ink-3); }
+
+/* each action is an airmail letter */
+.action {
+  margin-top: 14px; padding: 14px 14px 12px; border: 6px solid transparent; border-radius: 8px;
+  background: linear-gradient(#fff, #fff) padding-box, var(--airmail) border-box;
+}
+.action .lh { display: flex; align-items: flex-start; gap: 10px; }
+.action h3 { flex: 1; margin: 0; font: 800 21px/1.05 var(--cond); letter-spacing: 0.04em; text-transform: uppercase; color: var(--navy); }
+.by-sleigh { flex: none; padding: 4px 7px 3px; border-radius: 3px; font: 700 11.5px/1 var(--cond); letter-spacing: 0.1em; text-transform: uppercase; color: #fff; background: var(--navy); transform: rotate(2deg); }
+.action .desc { margin: 4px 0 0; font-size: 14px; color: var(--ink-2); }
+.action .dear { margin: 12px 0 4px; font: italic 600 22px/1 var(--cond); color: var(--red); }
+.action textarea {
+  min-height: 108px; padding: 4px 11px; line-height: 26px;
+  background: #fff repeating-linear-gradient(180deg, transparent 0 25px, #dce4f3 25px 26px) local;
+  background-position: 0 4px;
+}
+.action .foot { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.action .foot .note { flex: 1; min-width: 140px; font-size: 13px; color: var(--ink-3); }
+.action .total { font: 800 24px/1 var(--cond); color: var(--pine); }
+.action .total.over { color: var(--gold-ink); }
+.counter { margin-top: 4px; text-align: right; font-size: 12.5px; color: var(--ink-3); }
 
 .plain { padding: 16px; display: grid; gap: 8px; }
+.plain label { margin: 0; }
 .plain .row { display: flex; gap: 8px; }
 
-.myruns { display: grid; gap: 14px; }
-.mr { padding: 14px; border-radius: 18px; background: #fff; box-shadow: var(--shadow); animation: rise 0.3s ease; }
-.mr .top { display: flex; align-items: center; gap: 8px; }
-.mr .title { flex: 1; font-weight: 900; min-width: 0; }
-.mr .msg { margin-top: 8px; font-size: 13.5px; font-weight: 700; }
-.mr .msg.bad { color: var(--red-2); }
-.mr .msg.warn { color: #8a5a00; }
-.mr .quote { display: block; margin-top: 6px; padding: 4px 10px; border-left: 4px solid var(--red); border-radius: 0 10px 10px 0; font-size: 13.5px; font-weight: 700; white-space: pre-wrap; word-break: break-word;
-  background: repeating-linear-gradient(180deg, #fffdf8 0 23px, #f3e1e4 23px 24px); line-height: 24px; }
-.spare { margin-top: 10px; padding: 11px 12px; border-radius: 14px; background: #eaf1ff; border: 2px solid #b8cdf8; font-size: 13px; font-weight: 700; display: grid; gap: 8px; color: #1a3f8a; }
-.gone { padding: 28px 22px; text-align: center; }
-.gone .capy { width: 140px; display: block; margin: 0 auto 4px; }
-.gone h1 { margin: 6px 0; font-family: var(--display); font-size: 34px; color: var(--red-2); }
-.gone p { color: var(--muted); font-weight: 700; margin: 6px 0; }
+.elf-app > .section-title.mine { margin: 6px 2px -4px; padding-bottom: 8px; color: #fff; border-bottom-color: rgba(255, 255, 255, 0.45); }
+.elf-app > .section-title.mine .ic { color: #fff; }
+.elf-app > .section-title.mine .count { color: #fff; background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.4); }
+
+/* the elf's own letters */
+.myruns { display: grid; gap: 12px; }
+.mr { position: relative; padding: 14px; border-radius: 8px; background: #fff; box-shadow: var(--shadow); }
+.mr.enter { animation: slip 0.34s var(--ease-out); }
+@keyframes slip { from { opacity: 0; transform: translateY(-12px) rotate(-0.6deg); } to { opacity: 1; transform: none; } }
+.mr .env { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+.mr .title { font-size: 16px; font-weight: 700; line-height: 1.3; }
+.mr .title .on { font-weight: 400; color: var(--ink-3); }
+.mr .meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 7px; }
+.mr .when { font-size: 12.5px; color: var(--ink-3); }
+.mr .corner { position: relative; width: 128px; height: 62px; }
+.mr .corner .stamp { position: absolute; right: 0; top: 0; }
+.mr .corner .postmark { position: absolute; right: 2px; top: 6px; width: 124px; }
+.mr .corner .rts { position: absolute; right: 0; top: 16px; font-size: 12px; }
+.mr .quote { margin-top: 10px; padding: 8px 11px; border-radius: 6px; background: var(--paper-2); border: 1px solid var(--rule); font-size: 14.5px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.mr .facts { margin-top: 8px; font-size: 14px; color: var(--ink-2); }
+.mr .msg { display: flex; align-items: flex-start; gap: 7px; margin-top: 10px; font-size: 14px; color: var(--ink-2); }
+.mr .msg > .ic, .mr .msg > .capy-ava { margin-top: 1px; }
+.mr .msg.good > .ic { color: var(--pine); }
+.mr .msg.bad { color: var(--red); font-weight: 600; }
+.mr .msg.warn { color: var(--gold-ink); font-weight: 600; }
+.mr .msg.bot { color: var(--blue-ink); font-weight: 600; }
+.mr.st-approved, .mr.st-in_progress { padding: 10px; border: 4px solid transparent; background: linear-gradient(#fff, #fff) padding-box, var(--airmail) border-box; }
+.mr.st-awaiting_approval, .mr.st-needs_human { padding: 12px; border: 2px solid var(--gold-edge); background: #fffdf5; }
+
+.spare { display: grid; gap: 8px; margin-top: 12px; padding: 12px; border-radius: 8px; font-size: 14px; color: var(--blue-ink); background: var(--blue-tint); border: 1px solid var(--blue-rule); }
+.spare strong { display: flex; align-items: center; gap: 7px; font-weight: 700; color: var(--navy); }
+.spare .btn { justify-self: start; }
+
+.gone { padding: 24px 20px 26px; text-align: center; }
+.gone .capy { width: 136px; display: block; margin: 0 auto 2px; }
+.gone .rts { margin: 2px auto 10px; font-size: 15px; }
+.gone h1 { margin: 6px 0; font: 800 28px/1.05 var(--cond); color: var(--navy); }
+.gone p { margin: 6px auto; max-width: 40ch; color: var(--ink-2); }
+
 .embed .elf-top { position: relative; }
-.embed .elf-app { padding-top: 26px; padding-bottom: 30px; }
+.embed .elf-app { padding-top: 16px; padding-bottom: 28px; }
+
+@media (max-width: 420px) {
+  .hello { padding-right: 112px; }
+  .hello .capy { width: 112px; }
+  .hello h1 { font-size: 27px; }
+}
