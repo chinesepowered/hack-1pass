@@ -1,0 +1,16 @@
+node_modules/
+data/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+tools/video/.venv/
+tools/video/out/
+tools/video/.cache/
+__pycache__/
+
+# local-only settings (Claude Code + Impeccable)
+.claude/settings.local.json
+.impeccable/config.local.json
+.impeccable/review/

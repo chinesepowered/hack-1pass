@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workshop · Secret Santa</title>
+  <link rel="icon" href="/assets/img/capy-face.svg">
+  <link rel="preload" href="/assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/theme.css">
+  <link rel="stylesheet" href="/assets/css/workshop.css">
+</head>
+<body>
+  <canvas id="snow" data-density="70"></canvas>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><img src="/assets/img/capy-face.svg" alt=""><div><span class="word">Secret Santa</span><small id="org">Workshop</small></div></div>
+      <div class="spacer"></div>
+      <div class="pills" id="pills"></div>
+      <div class="sound" id="sound"></div>
+      <div class="who" id="who"></div>
+    </header>
+
+    <main class="workshop">
+      <section class="receipt-wrap" aria-label="Receipt"><div class="receipt" id="kpis"></div></section>
+
+      <section class="grid3">
+        <div class="col">
+          <div class="card panel" id="sleighs-panel">
+            <h2 class="section-title"><span class="ti" id="t-sleighs"></span>Sleighs <span class="count" id="sleigh-count"></span><span class="spacer"></span>
+              <button class="btn sm" id="sync" title="Refresh from 1Password (titles and URLs only)"></button></h2>
+            <div id="sleighs"></div>
+          </div>
+          <div class="card panel" id="elves-panel">
+            <h2 class="section-title"><span class="ti" id="t-elves"></span>Elves <span class="count" id="elf-count"></span><span class="spacer"></span>
+              <button class="btn sm" id="invite"></button></h2>
+            <div id="elves"></div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card panel" id="runs-panel">
+            <h2 class="section-title"><span class="ti" id="t-mail"></span>Mailbag <span class="count" id="run-count"></span><span class="spacer"></span>
+              <span class="hint" id="mail-hint"></span></h2>
+            <div class="runs" id="runs"></div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card panel" id="feed-panel">
+            <h2 class="section-title"><span class="ti" id="t-feed"></span>Postmarks <span class="live"><span class="dot"></span>live</span></h2>
+            <div class="feed" id="feed"></div>
+          </div>
+          <div class="card panel" id="list-panel">
+            <h2 class="section-title"><span class="ti" id="t-list"></span>The List <span class="count" id="list-count"></span></h2>
+            <div class="audit-head" id="audit-head"></div>
+            <div class="audit" id="audit"></div>
+          </div>
+        </div>
+      </section>
+      <div class="card demo-dock" id="demo-dock" hidden>
+        <strong>Demo controls</strong>
+        <label><input type="checkbox" id="captcha"> CAPTCHA on Snowpost</label>
+        <button class="btn sm" id="reset">Reset</button>
+        <a class="btn sm" href="/stage" target="_blank">Open the video stage</a>
+      </div>
+    </main>
+
+  </div>
+  <script type="module" src="/assets/js/snow.js"></script>
+  <script type="module" src="/assets/js/workshop.js"></script>
+</body>
+</html>

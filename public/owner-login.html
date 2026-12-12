@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Secret Santa</title>
+  <link rel="icon" href="/assets/img/capy-face.svg">
+  <link rel="stylesheet" href="/assets/css/theme.css">
+</head>
+<body>
+  <canvas id="snow" data-density="90"></canvas>
+  <main class="app center-page">
+    <form class="card auth-card" method="post" action="/workshop/login">
+      <img class="mascot" src="/assets/img/capy-claus.svg" alt="Capy Claus">
+      <span class="word">Secret Santa</span>
+      <h1>Owner sign-in</h1>
+      <p>Use the owner key you keep in 1Password (<code>SECRETSANTA_OWNER_KEY</code>).</p>
+      <p class="err" id="err" hidden>That key didn't match. Copy it from 1Password and try again.</p>
+      <label for="key">Owner key</label>
+      <input type="password" id="key" name="key" autocomplete="current-password" required>
+      <button class="btn primary" type="submit">Open the workshop</button>
+    </form>
+  </main>
+  <script>if (location.search.includes("error")) document.getElementById("err").hidden = false;</script>
+  <script type="module" src="/assets/js/snow.js"></script>
+</body>
+</html>

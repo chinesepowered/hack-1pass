@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" role="img" aria-label="Capy Claus flying a sleigh pulled by reindeer">
+  <defs>
+    <linearGradient id="st-sleigh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d5e"/><stop offset="1" stop-color="#c41f35"/></linearGradient>
+    <linearGradient id="st-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe49a"/><stop offset="1" stop-color="#e9a32b"/></linearGradient>
+    <radialGradient id="st-deer" cx="0.4" cy="0.35" r="0.8"><stop offset="0" stop-color="#c98a55"/><stop offset="1" stop-color="#9a5f33"/></radialGradient>
+    <radialGradient id="st-fur" cx="0.42" cy="0.3" r="0.85"><stop offset="0" stop-color="#d9a06a"/><stop offset="0.7" stop-color="#b47843"/><stop offset="1" stop-color="#9a6234"/></radialGradient>
+
+    <!-- a cute reindeer, flying to the right -->
+    <symbol id="st-reindeer" viewBox="0 -14 210 164">
+      <!-- back legs, stretched out behind -->
+      <path d="M66 96 Q48 108 30 104" stroke="#8a522b" stroke-width="11" stroke-linecap="round" fill="none"/>
+      <path d="M74 100 Q58 118 40 120" stroke="#9a5f33" stroke-width="11" stroke-linecap="round" fill="none"/>
+      <circle cx="29" cy="104" r="6.5" fill="#4a2c1a"/><circle cx="39" cy="120" r="6.5" fill="#4a2c1a"/>
+      <!-- fluffy tail -->
+      <circle cx="44" cy="70" r="10" fill="#fff"/><circle cx="38" cy="76" r="7" fill="#fff"/>
+      <!-- body -->
+      <ellipse cx="92" cy="82" rx="50" ry="28" fill="url(#st-deer)"/>
+      <ellipse cx="98" cy="94" rx="34" ry="12" fill="#e3b384" opacity="0.8"/>
+      <!-- front legs, reaching forward -->
+      <path d="M118 96 Q138 104 152 96" stroke="#8a522b" stroke-width="11" stroke-linecap="round" fill="none"/>
+      <path d="M110 100 Q128 116 146 114" stroke="#9a5f33" stroke-width="11" stroke-linecap="round" fill="none"/>
+      <circle cx="153" cy="95" r="6.5" fill="#4a2c1a"/><circle cx="147" cy="114" r="6.5" fill="#4a2c1a"/>
+      <!-- harness with a jingle bell -->
+      <rect x="96" y="54" width="14" height="56" rx="6" fill="#d42a40"/>
+      <circle cx="103" cy="112" r="7" fill="url(#st-gold)" stroke="#c9841c" stroke-width="1.5"/>
+      <!-- neck + head -->
+      <path d="M118 70 Q132 52 146 44" stroke="url(#st-deer)" stroke-width="26" stroke-linecap="round" fill="none"/>
+      <circle cx="156" cy="40" r="24" fill="url(#st-deer)"/>
+      <!-- collar of bells -->
+      <path d="M128 60 Q140 70 152 62" stroke="#d42a40" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <circle cx="134" cy="66" r="4.5" fill="url(#st-gold)"/><circle cx="145" cy="68" r="4.5" fill="url(#st-gold)"/>
+      <!-- snout, nose, eye, blush -->
+      <ellipse cx="176" cy="48" rx="15" ry="11" fill="#e3b384"/>
+      <ellipse cx="188" cy="44" rx="6" ry="5" fill="#5a3420"/>
+      <circle cx="186.5" cy="42" r="1.6" fill="#fff" opacity="0.7"/>
+      <path d="M176 55 q5 4 10 0" stroke="#7a4627" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="160" cy="36" rx="5" ry="5.8" fill="#24140b"/>
+      <circle cx="162" cy="34" r="1.9" fill="#fff"/>
+      <ellipse cx="166" cy="48" rx="6" ry="3.6" fill="#ff7d99" opacity="0.6"/>
+      <!-- ear -->
+      <path d="M140 26 Q126 18 122 28 Q132 34 142 32 Z" fill="#9a5f33"/>
+      <path d="M139 27 Q129 23 127 28 Q134 31 140 30 Z" fill="#e3a07c"/>
+      <!-- antlers -->
+      <g stroke="#c9975f" stroke-width="5" stroke-linecap="round" fill="none">
+        <path d="M150 18 Q146 4 136 -2"/><path d="M147 8 Q154 2 156 -6"/><path d="M141 2 Q134 4 128 2"/>
+        <path d="M162 18 Q170 6 180 2"/><path d="M168 10 Q164 2 166 -6"/><path d="M175 4 Q182 8 188 8"/>
+      </g>
+    </symbol>
+  </defs>
+
+  <!-- sparkle trail -->
+  <g fill="#ffe49a">
+    <path d="M18 120 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" opacity="0.55"/>
+    <path d="M52 96 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4 z" opacity="0.8"/>
+    <path d="M86 132 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 z" opacity="0.7"/>
+  </g>
+  <g fill="#ffffff"><circle cx="34" cy="108" r="2.5" opacity="0.8"/><circle cx="70" cy="122" r="2" opacity="0.7"/><circle cx="8" cy="100" r="1.8" opacity="0.6"/></g>
+
+  <!-- reins -->
+  <path d="M262 112 C330 96 380 110 430 100 C480 92 520 104 560 96" stroke="#7a4627" stroke-width="3" fill="none"/>
+  <path d="M262 118 C330 104 380 118 430 108" stroke="#d42a40" stroke-width="3" fill="none"/>
+
+  <!-- the sleigh -->
+  <g>
+    <!-- sack of presents -->
+    <ellipse cx="132" cy="96" rx="38" ry="34" fill="#a0d468"/>
+    <path d="M112 70 Q132 52 152 70" stroke="#6faa3c" stroke-width="5" fill="none"/>
+    <rect x="96" y="70" width="34" height="30" rx="5" fill="#ffd36b"/><rect x="110" y="70" width="6" height="30" fill="#e8324a"/>
+    <rect x="142" y="78" width="30" height="24" rx="5" fill="#5bb8ff"/><rect x="154" y="78" width="6" height="24" fill="#ffffff"/>
+    <!-- Capy Claus riding -->
+    <g transform="translate(176 26) scale(0.62)">
+      <ellipse cx="22" cy="78" rx="12" ry="11" fill="#9a6234"/><ellipse cx="128" cy="78" rx="12" ry="11" fill="#9a6234"/>
+      <rect x="18" y="50" width="114" height="104" rx="44" fill="url(#st-fur)"/>
+      <ellipse cx="36" cy="104" rx="12" ry="7" fill="#ff7d99" opacity="0.6"/><ellipse cx="114" cy="104" rx="12" ry="7" fill="#ff7d99" opacity="0.6"/>
+      <ellipse cx="52" cy="88" rx="8.5" ry="9.5" fill="#21140c"/><ellipse cx="98" cy="88" rx="8.5" ry="9.5" fill="#21140c"/>
+      <circle cx="55" cy="84" r="3.4" fill="#fff"/><circle cx="101" cy="84" r="3.4" fill="#fff"/>
+      <rect x="50" y="96" width="50" height="38" rx="19" fill="#e8b685"/>
+      <rect x="61" y="99" width="28" height="12" rx="6" fill="#5e3a22"/>
+      <path d="M67 118 Q71 123 75 118 Q79 123 83 118" stroke="#5e3a22" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M20 58 C20 26 46 6 80 4 C112 2 132 16 142 40 C134 36 126 36 120 40 C120 48 119 54 118 58 Z" fill="#e8324a"/>
+      <rect x="12" y="50" width="122" height="20" rx="10" fill="#fff"/>
+      <circle cx="146" cy="42" r="12" fill="#fff"/>
+      <!-- a paw waving -->
+      <ellipse cx="146" cy="122" rx="12" ry="11" fill="#9a6234" transform="rotate(-30 146 122)"/>
+    </g>
+    <!-- sleigh body -->
+    <path d="M70 104 L250 104 Q262 104 260 116 L254 140 Q250 154 234 154 L96 154 Q74 154 70 132 Z" fill="url(#st-sleigh)" stroke="#ffffff" stroke-width="4"/>
+    <path d="M70 104 Q56 104 54 92 Q52 78 66 76 Q80 76 80 90" stroke="#ffffff" stroke-width="20" fill="none" stroke-linecap="round"/>
+    <path d="M70 104 Q56 104 54 92 Q52 78 66 76 Q80 76 80 90" stroke="url(#st-sleigh)" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M78 116 L252 116" stroke="url(#st-gold)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M94 136 q14 -12 28 0 q14 12 28 0 q14 -12 28 0 q14 12 28 0 q14 -12 28 0" stroke="url(#st-gold)" stroke-width="4" fill="none"/>
+    <!-- runner -->
+    <path d="M86 156 L96 172 M230 156 L222 172" stroke="url(#st-gold)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M60 172 L268 172 Q292 172 292 154 Q292 142 280 142" stroke="url(#st-gold)" stroke-width="7" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- two reindeer -->
+  <use href="#st-reindeer" x="300" y="30" width="210" height="164"/>
+  <use href="#st-reindeer" x="530" y="12" width="210" height="164"/>
+</svg>

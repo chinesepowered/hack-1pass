@@ -1,0 +1,698 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T21:41:53+00:00",
+  "title": "Design System: Secret Santa",
+  "extensions": {
+    "colorMeta": {
+      "red": {
+        "role": "primary",
+        "displayName": "Postal Red",
+        "canonical": "#c8102e",
+        "cssVar": "--red",
+        "tonalRamp": [
+          "#1e0102",
+          "#4d050d",
+          "#820e1d",
+          "#bb192e",
+          "#e05256",
+          "#f68a87",
+          "#ffbab6",
+          "#ffe0dd"
+        ]
+      },
+      "red-hover": {
+        "role": "primary",
+        "displayName": "Red Hover",
+        "canonical": "#a90d26",
+        "cssVar": "--red-hover",
+        "tonalRamp": [
+          "#1e0102",
+          "#4d050d",
+          "#820e1d",
+          "#bb192e",
+          "#e05256",
+          "#f68a87",
+          "#ffbab6",
+          "#ffe0dd"
+        ]
+      },
+      "red-shell": {
+        "role": "primary",
+        "displayName": "Red Shell",
+        "canonical": "#b30f29",
+        "cssVar": "--red-shell",
+        "tonalRamp": [
+          "#1e0102",
+          "#4d050d",
+          "#820e1d",
+          "#bb192e",
+          "#e05256",
+          "#f68a87",
+          "#ffbab6",
+          "#ffe0dd"
+        ]
+      },
+      "red-shell-2": {
+        "role": "primary",
+        "displayName": "Red Shell Deep",
+        "canonical": "#8c0b20",
+        "cssVar": "--red-shell-2",
+        "tonalRamp": [
+          "#1e0102",
+          "#4d050d",
+          "#820e1d",
+          "#bb192e",
+          "#e05256",
+          "#f68a87",
+          "#ffbab6",
+          "#ffe0dd"
+        ]
+      },
+      "red-tint": {
+        "role": "tertiary",
+        "displayName": "Red Tint",
+        "canonical": "#fdecef",
+        "cssVar": "--red-tint",
+        "tonalRamp": [
+          "#1e0102",
+          "#4d050d",
+          "#820e1d",
+          "#bb192e",
+          "#e05256",
+          "#f68a87",
+          "#ffbab6",
+          "#ffe0dd"
+        ]
+      },
+      "red-rule": {
+        "role": "tertiary",
+        "displayName": "Red Rule",
+        "canonical": "#f0b7c1",
+        "cssVar": "--red-rule",
+        "tonalRamp": [
+          "#1e0102",
+          "#4d050d",
+          "#820e1d",
+          "#bb192e",
+          "#e05256",
+          "#f68a87",
+          "#ffbab6",
+          "#ffe0dd"
+        ]
+      },
+      "on-red-2": {
+        "role": "primary",
+        "displayName": "On-Red Rose",
+        "canonical": "#ffe3e7",
+        "cssVar": "--on-red-2",
+        "tonalRamp": [
+          "#1e0102",
+          "#4d050d",
+          "#820e1d",
+          "#bb192e",
+          "#e05256",
+          "#f68a87",
+          "#ffbab6",
+          "#ffe0dd"
+        ]
+      },
+      "navy": {
+        "role": "secondary",
+        "displayName": "Airmail Navy",
+        "canonical": "#14213d",
+        "cssVar": "--navy",
+        "tonalRamp": [
+          "#080b12",
+          "#202634",
+          "#3a455b",
+          "#576685",
+          "#7a89a7",
+          "#a3aec5",
+          "#c9d1e2",
+          "#e9eff9"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#4a5878",
+        "cssVar": "--ink-2",
+        "tonalRamp": [
+          "#080b12",
+          "#202634",
+          "#3b455a",
+          "#586684",
+          "#7c89a7",
+          "#a3aec5",
+          "#cad1e1",
+          "#eaeef9"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "#5f6b88",
+        "cssVar": "--ink-3",
+        "tonalRamp": [
+          "#080b12",
+          "#202634",
+          "#3b455a",
+          "#586684",
+          "#7c89a7",
+          "#a3aec5",
+          "#cad1e1",
+          "#eaeef9"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "cssVar": "--paper",
+        "tonalRamp": [
+          "#080b12",
+          "#202634",
+          "#3b455a",
+          "#586684",
+          "#7c89a7",
+          "#a3aec5",
+          "#cad1e1",
+          "#eaeef9"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Paper 2",
+        "canonical": "#f5f6fa",
+        "cssVar": "--paper-2",
+        "tonalRamp": [
+          "#080b12",
+          "#202634",
+          "#3b455a",
+          "#586684",
+          "#7c89a7",
+          "#a3aec5",
+          "#cad1e1",
+          "#eaeef9"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#e3e7f0",
+        "cssVar": "--rule",
+        "tonalRamp": [
+          "#080b12",
+          "#202634",
+          "#3b455a",
+          "#586684",
+          "#7c89a7",
+          "#a3aec5",
+          "#cad1e1",
+          "#eaeef9"
+        ]
+      },
+      "rule-2": {
+        "role": "neutral",
+        "displayName": "Rule 2",
+        "canonical": "#c9d0e2",
+        "cssVar": "--rule-2",
+        "tonalRamp": [
+          "#080b12",
+          "#202634",
+          "#3b455a",
+          "#586684",
+          "#7c89a7",
+          "#a3aec5",
+          "#cad1e1",
+          "#eaeef9"
+        ]
+      },
+      "gold": {
+        "role": "tertiary",
+        "displayName": "Stamp Gold",
+        "canonical": "#f2b233",
+        "cssVar": "--gold",
+        "tonalRamp": [
+          "#140800",
+          "#392100",
+          "#633c00",
+          "#8f5900",
+          "#b27e04",
+          "#cea764",
+          "#e8cda0",
+          "#feecd0"
+        ]
+      },
+      "gold-edge": {
+        "role": "tertiary",
+        "displayName": "Gold Edge",
+        "canonical": "#d99a1e",
+        "cssVar": "--gold-edge",
+        "tonalRamp": [
+          "#140800",
+          "#392100",
+          "#633c00",
+          "#8f5900",
+          "#b27e04",
+          "#cea764",
+          "#e8cda0",
+          "#feecd0"
+        ]
+      },
+      "gold-tint": {
+        "role": "tertiary",
+        "displayName": "Gold Tint",
+        "canonical": "#fff6de",
+        "cssVar": "--gold-tint",
+        "tonalRamp": [
+          "#140800",
+          "#392100",
+          "#633c00",
+          "#8f5900",
+          "#b27e04",
+          "#cea764",
+          "#e8cda0",
+          "#feecd0"
+        ]
+      },
+      "gold-ink": {
+        "role": "tertiary",
+        "displayName": "Gold Ink",
+        "canonical": "#7a5200",
+        "cssVar": "--gold-ink",
+        "tonalRamp": [
+          "#140800",
+          "#392100",
+          "#633c00",
+          "#8f5900",
+          "#b27e04",
+          "#cea764",
+          "#e8cda0",
+          "#feecd0"
+        ]
+      },
+      "pine": {
+        "role": "tertiary",
+        "displayName": "Pine",
+        "canonical": "#1e6b4a",
+        "cssVar": "--pine",
+        "tonalRamp": [
+          "#030e08",
+          "#0f2d1f",
+          "#205039",
+          "#327556",
+          "#5c9879",
+          "#8ebaa2",
+          "#bbdac8",
+          "#e1f4e9"
+        ]
+      },
+      "pine-tint": {
+        "role": "tertiary",
+        "displayName": "Pine Tint",
+        "canonical": "#e7f3ec",
+        "cssVar": "--pine-tint",
+        "tonalRamp": [
+          "#030e08",
+          "#0f2d1f",
+          "#205039",
+          "#327556",
+          "#5c9879",
+          "#8ebaa2",
+          "#bbdac8",
+          "#e1f4e9"
+        ]
+      },
+      "pine-rule": {
+        "role": "tertiary",
+        "displayName": "Pine Rule",
+        "canonical": "#b7dcc8",
+        "cssVar": "--pine-rule",
+        "tonalRamp": [
+          "#030e08",
+          "#0f2d1f",
+          "#205039",
+          "#327556",
+          "#5c9879",
+          "#8ebaa2",
+          "#bbdac8",
+          "#e1f4e9"
+        ]
+      },
+      "blue": {
+        "role": "tertiary",
+        "displayName": "Airmail Blue",
+        "canonical": "#2457c5",
+        "cssVar": "--blue",
+        "tonalRamp": [
+          "#020a20",
+          "#0d2351",
+          "#1d4088",
+          "#2f5fc4",
+          "#5585e6",
+          "#87adf7",
+          "#b6d2ff",
+          "#ddefff"
+        ]
+      },
+      "blue-ink": {
+        "role": "tertiary",
+        "displayName": "Blue Ink",
+        "canonical": "#1d4596",
+        "cssVar": "--blue-ink",
+        "tonalRamp": [
+          "#020a20",
+          "#0d2351",
+          "#1d4088",
+          "#2f5fc4",
+          "#5585e6",
+          "#87adf7",
+          "#b6d2ff",
+          "#ddefff"
+        ]
+      },
+      "blue-tint": {
+        "role": "tertiary",
+        "displayName": "Blue Tint",
+        "canonical": "#eaf0fc",
+        "cssVar": "--blue-tint",
+        "tonalRamp": [
+          "#020a20",
+          "#0d2351",
+          "#1d4088",
+          "#2f5fc4",
+          "#5585e6",
+          "#87adf7",
+          "#b6d2ff",
+          "#ddefff"
+        ]
+      },
+      "blue-rule": {
+        "role": "tertiary",
+        "displayName": "Blue Rule",
+        "canonical": "#c3d3f3",
+        "cssVar": "--blue-rule",
+        "tonalRamp": [
+          "#020a20",
+          "#0d2351",
+          "#1d4088",
+          "#2f5fc4",
+          "#5585e6",
+          "#87adf7",
+          "#b6d2ff",
+          "#ddefff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "scene-display": {
+        "displayName": "Scene Display",
+        "purpose": "Video scene card headlines only (stage.html, record.cjs cards)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Modal titles, elf greeting, gone and spare-key headings."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "SECRET SANTA in the top bar; 34px red on sign-in cards."
+      },
+      "letter-title": {
+        "displayName": "Letter Title",
+        "purpose": "Action names on the elf's airmail letters."
+      },
+      "section-title": {
+        "displayName": "Section Title",
+        "purpose": "Panel names over a 3px double rule."
+      },
+      "salutation": {
+        "displayName": "Salutation",
+        "purpose": "Italic 'Dear Santa,' above the letter; 'starring Capy Claus' on scene cards."
+      },
+      "tally-figure": {
+        "displayName": "Tally Figure",
+        "purpose": "The receipt's password count; 24px for the elf's total."
+      },
+      "ink-stamp": {
+        "displayName": "Ink Stamp",
+        "purpose": "Status stamps and ledger column heads."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Envelope subjects and names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Base text and quotes."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels, tags, feed authors, hints."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Audit hashes, codes, invite links."
+      }
+    },
+    "airmail": {
+      "value": "repeating-linear-gradient(-45deg, var(--red) 0 11px, #fff 11px 16px, var(--navy) 16px 27px, #fff 27px 32px)",
+      "purpose": "Counter edge and in-transit border-box. The MCP board uses a 9/4/9/4px scale-down."
+    },
+    "focus": {
+      "value": "outline: 2px solid var(--navy); outline-offset: 2px",
+      "onRed": "outline color #fff inside the top bar"
+    },
+    "shadows": [
+      {
+        "name": "paper",
+        "value": "0 1px 1px rgba(20, 33, 61, 0.08), 0 14px 30px -12px rgba(48, 0, 12, 0.6)",
+        "purpose": "Every card on the red shell."
+      },
+      {
+        "name": "lift",
+        "value": "0 2px 4px rgba(20, 33, 61, 0.12), 0 22px 44px -14px rgba(48, 0, 12, 0.65)",
+        "purpose": "Toasts, modals, spare-key card."
+      },
+      {
+        "name": "counter-edge",
+        "value": "0 10px 22px -10px rgba(40, 0, 8, 0.7)",
+        "purpose": "Sticky top bar."
+      },
+      {
+        "name": "receipt",
+        "value": "drop-shadow(0 12px 18px rgba(48, 0, 12, 0.45))",
+        "purpose": "Filter on the perforated receipt."
+      },
+      {
+        "name": "button-glow",
+        "value": "0 8px 16px -8px rgba(200, 16, 46, 0.75)",
+        "purpose": "Filled buttons, in their own color."
+      },
+      {
+        "name": "stamp",
+        "value": "drop-shadow(0 1px 1.5px rgba(20, 33, 61, 0.22))",
+        "purpose": "Postage stamps."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "House easing for every transition and stamp."
+      },
+      {
+        "name": "control",
+        "value": "0.15s",
+        "purpose": "Button and input color and border transitions."
+      },
+      {
+        "name": "strike",
+        "value": "0.46s",
+        "purpose": "Postmark lands with overshoot."
+      },
+      {
+        "name": "strike-rts",
+        "value": "0.4s",
+        "purpose": "Return to Sender lands."
+      },
+      {
+        "name": "slip",
+        "value": "0.34s",
+        "purpose": "A new letter slips into the mailbag."
+      },
+      {
+        "name": "bump",
+        "value": "0.32s",
+        "purpose": "A tally changes."
+      },
+      {
+        "name": "rise",
+        "value": "0.22s",
+        "purpose": "Toasts and modals."
+      },
+      {
+        "name": "fade",
+        "value": "0.18s",
+        "purpose": "Modal backdrop."
+      },
+      {
+        "name": "inkdry",
+        "value": "1.8s",
+        "purpose": "New feed line fades from gold tint."
+      },
+      {
+        "name": "fly",
+        "value": "6s cubic-bezier(0.37, 0, 0.63, 1)",
+        "purpose": "Sleigh crosses the top bar once per delivery."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "two-column",
+        "value": "1360px"
+      },
+      {
+        "name": "stack",
+        "value": "900px"
+      },
+      {
+        "name": "phone",
+        "value": "560px"
+      },
+      {
+        "name": "small-phone",
+        "value": "440px"
+      },
+      {
+        "name": "tiny",
+        "value": "420px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action on a surface, such as Approve.",
+      "html": "<button class=\"ds-btn ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 12.5 4.5 4.5L19 7\"/></svg>Approve</button>",
+      "css": ":root{--red:#c8102e;--red-hover:#a90d26;--red-tint:#fdecef;--red-rule:#f0b7c1;--navy:#14213d;--ink-2:#4a5878;--ink-3:#5f6b88;--paper-2:#f5f6fa;--rule:#e3e7f0;--rule-2:#c9d0e2;--gold:#f2b233;--gold-edge:#d99a1e;--gold-tint:#fff6de;--gold-ink:#7a5200;--pine:#1e6b4a;--pine-tint:#e7f3ec;--blue-ink:#1d4596;--blue-tint:#eaf0fc;--airmail:repeating-linear-gradient(-45deg,#c8102e 0 11px,#fff 11px 16px,#14213d 16px 27px,#fff 27px 32px);--ease-out:cubic-bezier(0.16,1,0.3,1);--font:'Barlow',system-ui,sans-serif;--cond:'Barlow Condensed','Barlow',system-ui,sans-serif}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 15px;border-radius:7px;cursor:pointer;font:600 14px/1 var(--font);color:var(--navy);background:#fff;border:1px solid var(--rule-2);transition:background-color .15s var(--ease-out),border-color .15s var(--ease-out),transform .1s var(--ease-out)}.ds-btn:hover{border-color:var(--navy)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid var(--navy);outline-offset:2px}.ds-btn-primary{color:#fff;background:var(--red);border-color:var(--red);box-shadow:0 8px 16px -8px rgba(200,16,46,.75)}.ds-btn-primary:hover{background:var(--red-hover);border-color:var(--red-hover)}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Default white button on paper.",
+      "html": "<button class=\"ds-btn\">Hand out a spare key</button>",
+      "css": ":root{--red:#c8102e;--red-hover:#a90d26;--red-tint:#fdecef;--red-rule:#f0b7c1;--navy:#14213d;--ink-2:#4a5878;--ink-3:#5f6b88;--paper-2:#f5f6fa;--rule:#e3e7f0;--rule-2:#c9d0e2;--gold:#f2b233;--gold-edge:#d99a1e;--gold-tint:#fff6de;--gold-ink:#7a5200;--pine:#1e6b4a;--pine-tint:#e7f3ec;--blue-ink:#1d4596;--blue-tint:#eaf0fc;--airmail:repeating-linear-gradient(-45deg,#c8102e 0 11px,#fff 11px 16px,#14213d 16px 27px,#fff 27px 32px);--ease-out:cubic-bezier(0.16,1,0.3,1);--font:'Barlow',system-ui,sans-serif;--cond:'Barlow Condensed','Barlow',system-ui,sans-serif}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 15px;border-radius:7px;cursor:pointer;font:600 14px/1 var(--font);color:var(--navy);background:#fff;border:1px solid var(--rule-2);transition:background-color .15s var(--ease-out),border-color .15s var(--ease-out),transform .1s var(--ease-out)}.ds-btn:hover{border-color:var(--navy)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid var(--navy);outline-offset:2px}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Remove and Decline.",
+      "html": "<button class=\"ds-btn ds-btn-danger\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6 6 18\"/></svg>Decline</button>",
+      "css": ":root{--red:#c8102e;--red-hover:#a90d26;--red-tint:#fdecef;--red-rule:#f0b7c1;--navy:#14213d;--ink-2:#4a5878;--ink-3:#5f6b88;--paper-2:#f5f6fa;--rule:#e3e7f0;--rule-2:#c9d0e2;--gold:#f2b233;--gold-edge:#d99a1e;--gold-tint:#fff6de;--gold-ink:#7a5200;--pine:#1e6b4a;--pine-tint:#e7f3ec;--blue-ink:#1d4596;--blue-tint:#eaf0fc;--airmail:repeating-linear-gradient(-45deg,#c8102e 0 11px,#fff 11px 16px,#14213d 16px 27px,#fff 27px 32px);--ease-out:cubic-bezier(0.16,1,0.3,1);--font:'Barlow',system-ui,sans-serif;--cond:'Barlow Condensed','Barlow',system-ui,sans-serif}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 15px;border-radius:7px;cursor:pointer;font:600 14px/1 var(--font);color:var(--navy);background:#fff;border:1px solid var(--rule-2);transition:background-color .15s var(--ease-out),border-color .15s var(--ease-out),transform .1s var(--ease-out)}.ds-btn:hover{border-color:var(--navy)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid var(--navy);outline-offset:2px}.ds-btn-danger{color:var(--red);border-color:var(--red-rule)}.ds-btn-danger:hover{background:var(--red-tint);border-color:var(--red)}"
+    },
+    {
+      "name": "Ink Stamps",
+      "kind": "chip",
+      "refersTo": "ink-stamp",
+      "description": "Status as a condensed caps stamp in a 1.5px ring of its tone.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-ink ds-good\">Delivered</span><span class=\"ds-ink ds-warn\">Waiting for your OK</span><span class=\"ds-ink ds-bot\">With Santa</span><span class=\"ds-ink ds-bad\">Declined</span><span class=\"ds-ink\">Cancelled</span></div>",
+      "css": ":root{--red:#c8102e;--red-hover:#a90d26;--red-tint:#fdecef;--red-rule:#f0b7c1;--navy:#14213d;--ink-2:#4a5878;--ink-3:#5f6b88;--paper-2:#f5f6fa;--rule:#e3e7f0;--rule-2:#c9d0e2;--gold:#f2b233;--gold-edge:#d99a1e;--gold-tint:#fff6de;--gold-ink:#7a5200;--pine:#1e6b4a;--pine-tint:#e7f3ec;--blue-ink:#1d4596;--blue-tint:#eaf0fc;--airmail:repeating-linear-gradient(-45deg,#c8102e 0 11px,#fff 11px 16px,#14213d 16px 27px,#fff 27px 32px);--ease-out:cubic-bezier(0.16,1,0.3,1);--font:'Barlow',system-ui,sans-serif;--cond:'Barlow Condensed','Barlow',system-ui,sans-serif}.ds-row{display:flex;flex-wrap:wrap;gap:6px}.ds-ink{display:inline-flex;align-items:center;gap:5px;padding:4px 7px 3px;border-radius:4px;white-space:nowrap;font:700 13px/1 var(--cond);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);background:#fff;border:1.5px solid currentColor}.ds-good{color:var(--pine);background:var(--pine-tint)}.ds-warn{color:var(--gold-ink);background:var(--gold-tint);border-color:var(--gold-edge)}.ds-bad{color:var(--red);background:var(--red-tint)}.ds-bot{color:var(--blue-ink);background:var(--blue-tint)}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Text field with red caret and navy focus ring.",
+      "html": "<label class=\"ds-label\" for=\"ds-i\">Elf email</label><input id=\"ds-i\" class=\"ds-input\" type=\"text\" placeholder=\"pip@northpole.example\">",
+      "css": ":root{--red:#c8102e;--red-hover:#a90d26;--red-tint:#fdecef;--red-rule:#f0b7c1;--navy:#14213d;--ink-2:#4a5878;--ink-3:#5f6b88;--paper-2:#f5f6fa;--rule:#e3e7f0;--rule-2:#c9d0e2;--gold:#f2b233;--gold-edge:#d99a1e;--gold-tint:#fff6de;--gold-ink:#7a5200;--pine:#1e6b4a;--pine-tint:#e7f3ec;--blue-ink:#1d4596;--blue-tint:#eaf0fc;--airmail:repeating-linear-gradient(-45deg,#c8102e 0 11px,#fff 11px 16px,#14213d 16px 27px,#fff 27px 32px);--ease-out:cubic-bezier(0.16,1,0.3,1);--font:'Barlow',system-ui,sans-serif;--cond:'Barlow Condensed','Barlow',system-ui,sans-serif}.ds-label{display:block;margin:0 0 6px;font:600 13px/1.2 var(--font);color:var(--ink-2)}.ds-input{box-sizing:border-box;width:100%;min-height:40px;padding:8px 11px;border-radius:7px;outline:none;font:500 15px/1.4 var(--font);color:var(--navy);background:#fff;border:1px solid var(--rule-2);caret-color:var(--red);transition:border-color .15s var(--ease-out),box-shadow .15s var(--ease-out)}.ds-input::placeholder{color:var(--ink-3)}.ds-input:hover{border-color:var(--ink-3)}.ds-input:focus-visible,.ds-input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(20,33,61,.14)}"
+    },
+    {
+      "name": "Red Counter Top Bar",
+      "kind": "nav",
+      "refersTo": "topbar",
+      "description": "Sticky postal red bar with its airmail edge and white sponsor pills.",
+      "html": "<header class=\"ds-top\"><span class=\"ds-word\">Secret Santa</span><span class=\"ds-sp\"></span><span class=\"ds-pill ds-demo\">Demo</span><span class=\"ds-pill ds-key\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg>1Password</span></header>",
+      "css": ":root{--red:#c8102e;--red-hover:#a90d26;--red-tint:#fdecef;--red-rule:#f0b7c1;--navy:#14213d;--ink-2:#4a5878;--ink-3:#5f6b88;--paper-2:#f5f6fa;--rule:#e3e7f0;--rule-2:#c9d0e2;--gold:#f2b233;--gold-edge:#d99a1e;--gold-tint:#fff6de;--gold-ink:#7a5200;--pine:#1e6b4a;--pine-tint:#e7f3ec;--blue-ink:#1d4596;--blue-tint:#eaf0fc;--airmail:repeating-linear-gradient(-45deg,#c8102e 0 11px,#fff 11px 16px,#14213d 16px 27px,#fff 27px 32px);--ease-out:cubic-bezier(0.16,1,0.3,1);--font:'Barlow',system-ui,sans-serif;--cond:'Barlow Condensed','Barlow',system-ui,sans-serif}.ds-top{position:relative;display:flex;align-items:center;gap:14px;min-height:70px;padding:10px 22px 18px;color:#fff;background:var(--red);box-shadow:0 10px 22px -10px rgba(40,0,8,.7);box-sizing:border-box}.ds-top::after{content:'';position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--airmail)}.ds-word{font:800 27px/.95 var(--cond);letter-spacing:.045em;text-transform:uppercase}.ds-sp{flex:1}.ds-pill{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:7px;font:600 13px var(--font);color:#fff}.ds-key{height:32px;padding:0 12px;font-size:14px;font-weight:700;color:var(--navy);background:#fff}.ds-key svg{color:var(--red)}.ds-demo{border:1.5px dashed rgba(255,255,255,.75);font:800 14px var(--cond);letter-spacing:.08em;text-transform:uppercase}"
+    },
+    {
+      "name": "Awaiting Envelope",
+      "kind": "card",
+      "refersTo": "envelope-awaiting",
+      "description": "A letter in the Mailbag that waits for the owner's OK.",
+      "html": "<article class=\"ds-env\"><div class=\"ds-from\"><b>Dasher</b> wrote to Santa · 2 min ago</div><div class=\"ds-title\">Post the holiday hours <span>on Snowpost</span></div><div class=\"ds-ask\"><span class=\"ds-why\">Posting publicly needs your OK.</span><button class=\"ds-approve\">Approve</button></div></article>",
+      "css": ":root{--red:#c8102e;--red-hover:#a90d26;--red-tint:#fdecef;--red-rule:#f0b7c1;--navy:#14213d;--ink-2:#4a5878;--ink-3:#5f6b88;--paper-2:#f5f6fa;--rule:#e3e7f0;--rule-2:#c9d0e2;--gold:#f2b233;--gold-edge:#d99a1e;--gold-tint:#fff6de;--gold-ink:#7a5200;--pine:#1e6b4a;--pine-tint:#e7f3ec;--blue-ink:#1d4596;--blue-tint:#eaf0fc;--airmail:repeating-linear-gradient(-45deg,#c8102e 0 11px,#fff 11px 16px,#14213d 16px 27px,#fff 27px 32px);--ease-out:cubic-bezier(0.16,1,0.3,1);--font:'Barlow',system-ui,sans-serif;--cond:'Barlow Condensed','Barlow',system-ui,sans-serif}.ds-env{padding:13px 15px;border-radius:8px;border:2px solid var(--gold-edge);background:#fffdf5;font:400 14.5px/1.45 var(--font);color:var(--navy)}.ds-from{font-size:13.5px;color:var(--ink-2)}.ds-from b{color:var(--navy)}.ds-title{margin-top:6px;font-size:16.5px;font-weight:700;line-height:1.3}.ds-title span{font-weight:400;color:var(--ink-3)}.ds-ask{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed var(--gold-edge)}.ds-why{flex:1;font-weight:600;color:var(--gold-ink)}.ds-approve{min-height:38px;padding:0 15px;border-radius:7px;cursor:pointer;font:600 14px/1 var(--font);color:#fff;background:var(--red);border:1px solid var(--red)}.ds-approve:hover{background:var(--red-hover)}.ds-approve:active{transform:translateY(1px)}.ds-approve:focus-visible{outline:2px solid var(--navy);outline-offset:2px}"
+    },
+    {
+      "name": "Postmark",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "The red cancellation that strikes a delivered letter.",
+      "html": "<span class=\"ds-pm\" role=\"img\" aria-label=\"Delivered 24 Dec 09:01\"><svg viewBox=\"0 0 150 84\" aria-hidden=\"true\"><defs><path id=\"ds-arc\" d=\"M14 42a28 28 0 1 1 56 0\"/></defs><circle cx=\"42\" cy=\"42\" r=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"42\" cy=\"42\" r=\"26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text font-family=\"Barlow Condensed, sans-serif\" font-weight=\"800\" font-size=\"9.4\" letter-spacing=\"1.3\" fill=\"currentColor\"><textPath href=\"#ds-arc\" startOffset=\"50%\" text-anchor=\"middle\">NORTH POLE</textPath></text><text x=\"42\" y=\"45\" text-anchor=\"middle\" font-family=\"Barlow Condensed, sans-serif\" font-weight=\"800\" font-size=\"11\" fill=\"currentColor\">DELIVERED</text><text x=\"42\" y=\"56.5\" text-anchor=\"middle\" font-family=\"Barlow Condensed, sans-serif\" font-weight=\"700\" font-size=\"8.6\" fill=\"currentColor\">24 DEC 09:01</text><path d=\"M82 28q8-5 16 0t16 0 16 0 16 0M82 40q8-5 16 0t16 0 16 0 16 0M82 52q8-5 16 0t16 0 16 0 16 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"/></svg></span>",
+      "css": ":root{--red:#c8102e;--red-hover:#a90d26;--red-tint:#fdecef;--red-rule:#f0b7c1;--navy:#14213d;--ink-2:#4a5878;--ink-3:#5f6b88;--paper-2:#f5f6fa;--rule:#e3e7f0;--rule-2:#c9d0e2;--gold:#f2b233;--gold-edge:#d99a1e;--gold-tint:#fff6de;--gold-ink:#7a5200;--pine:#1e6b4a;--pine-tint:#e7f3ec;--blue-ink:#1d4596;--blue-tint:#eaf0fc;--airmail:repeating-linear-gradient(-45deg,#c8102e 0 11px,#fff 11px 16px,#14213d 16px 27px,#fff 27px 32px);--ease-out:cubic-bezier(0.16,1,0.3,1);--font:'Barlow',system-ui,sans-serif;--cond:'Barlow Condensed','Barlow',system-ui,sans-serif}.ds-pm{display:block;width:140px;line-height:0;color:var(--red);opacity:.9;transform:rotate(-9deg);animation:ds-strike .46s var(--ease-out) both}.ds-pm svg{width:100%;height:auto;overflow:visible}@keyframes ds-strike{0%{opacity:0;transform:translateY(-6px) scale(1.75) rotate(-16deg)}45%{opacity:1;transform:scale(.93) rotate(-8deg)}70%{transform:scale(1.03) rotate(-9.5deg)}100%{opacity:.9;transform:scale(1) rotate(-9deg)}}@media (prefers-reduced-motion:reduce){.ds-pm{animation:none}}"
+    },
+    {
+      "name": "Return to Sender",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Double-ruled red stamp for refused or revoked access.",
+      "html": "<span class=\"ds-rts\">Return to sender</span>",
+      "css": ":root{--red:#c8102e;--red-hover:#a90d26;--red-tint:#fdecef;--red-rule:#f0b7c1;--navy:#14213d;--ink-2:#4a5878;--ink-3:#5f6b88;--paper-2:#f5f6fa;--rule:#e3e7f0;--rule-2:#c9d0e2;--gold:#f2b233;--gold-edge:#d99a1e;--gold-tint:#fff6de;--gold-ink:#7a5200;--pine:#1e6b4a;--pine-tint:#e7f3ec;--blue-ink:#1d4596;--blue-tint:#eaf0fc;--airmail:repeating-linear-gradient(-45deg,#c8102e 0 11px,#fff 11px 16px,#14213d 16px 27px,#fff 27px 32px);--ease-out:cubic-bezier(0.16,1,0.3,1);--font:'Barlow',system-ui,sans-serif;--cond:'Barlow Condensed','Barlow',system-ui,sans-serif}.ds-rts{display:inline-block;padding:6px 8px 5px;border-radius:5px;font:800 13px/1 var(--cond);letter-spacing:.09em;text-transform:uppercase;color:var(--red);border:2px solid currentColor;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3.5px currentColor;background:rgba(255,255,255,.6);transform:rotate(-7deg);opacity:.92}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The North Pole Post Office",
+    "overview": "Access travels by post and the password never does. Every surface is a sorting office counter: a postal red shell, an airmail stripe running under the counter's edge, and snow-white paper laid on top in navy ink. A request is a letter from an elf, a shared account is a perforated postage stamp, and the moment Santa delivers, a red rubber postmark strikes the envelope. The world borrows the working materials of a post office (stamps, cancellation waves, double-ruled ledgers, ink stamps, \"Return to sender\") rather than the decorations of a holiday, so the charm always carries information.\n\nThe world was chosen to replace an earlier red-and-white candy-cane theme, which is its anti-reference, and it equally refuses the gray security dashboard of metric cards. Status is not a colored dot on a tile; it is a stamp inked onto a letter, and the only big number on the dashboard is the receipt's \"Passwords sent by post: 0\".\n\nMotion is the post office at work: letters slip into the mailbag, ink stamps strike with an overshoot, a fresh feed line dries from gold to white, and Capy Claus's sleigh crosses the top bar once, only when something is delivered. Falling snow drifts behind the paper on a fixed canvas. All of it switches off under reduced motion.",
+    "keyCharacteristics": [
+      "Postal red shell, airmail stripe band, white paper cards in navy ink.",
+      "Barlow for every UI word; Barlow Condensed caps for the wordmark, section titles, letter titles and ink stamps.",
+      "Status as ink: bordered, uppercase, condensed stamps, never filled pills or dots.",
+      "One authored SVG vocabulary: a 24px line icon set, the perforated stamp, the red postmark, the receipt seal.",
+      "Gold means \"waiting on you\", pine means delivered, blue means in Santa's hands and 1Password, red means refused or the primary action."
+    ],
+    "rules": [
+      {
+        "name": "The Stamp Gold Rule",
+        "body": "Gold appears only where the owner has something to do (awaiting letters, rotate notes, the waiting tally). If gold is on screen, there is an action waiting.",
+        "section": "colors"
+      },
+      {
+        "name": "The Airmail Stripe Rule",
+        "body": "The red, white, navy, white diagonal stripe (`--airmail`, 11/5/11/5px at -45 degrees) marks the edge of the counter and anything in transit: the top bar's bottom edge, sign-in and spare-key cards, modals, the elf's letter form, and envelopes in Santa's hands. It is a border, never a fill behind text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Condensed Caps Rule",
+        "body": "Barlow Condensed speaks only as signage or stamp: wordmark, section titles, letter titles, ink stamps, tallies and headlines. Sentences, buttons and inputs are always Barlow.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper On The Counter Rule",
+        "body": "Shadows are soft, tinted toward the red shell and fall downward; envelopes inside a card stay flat with a Rule 2 border. No hard offset shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** put paper on the red counter: content lives on white cards with the Paper shadow over the #b30f29 to #8c0b20 shell.",
+      "**Do** show status as an ink stamp (Barlow Condensed 700 13px caps in a 1.5px currentColor ring), and keep plain facts in tags.",
+      "**Do** reserve Stamp Gold for \"waiting on you\" and set gold text in Gold Ink (#7a5200).",
+      "**Do** mark anything in transit with the airmail border-box, and postmark what Santa delivered.",
+      "**Do** draw icons from the authored 24px set (1.75 stroke, round caps and joins, currentColor).",
+      "**Do** keep 1Password and Grok Bot as the white sponsor pills on the red bar.",
+      "**Do** honor reduced motion: no animations, no transitions, no sleigh, no snow."
+    ],
+    "donts": [
+      "**Don't** bring back the candy-cane theme: no knit sweater band, no string lights, no ornaments, no Mountains of Christmas display face.",
+      "**Don't** use emoji or text glyphs as icons.",
+      "**Don't** build the gray security dashboard: no rows of metric cards with big numbers; the receipt's zero is the only hero figure.",
+      "**Don't** set sentences, buttons or inputs in Barlow Condensed, or add a third typeface.",
+      "**Don't** fill a text background with the airmail stripe; it is an edge.",
+      "**Don't** use hard offset shadows or float envelopes inside a card.",
+      "**Don't** fly the sleigh on a timer on the dashboard or elf portal; there it crosses once per delivery (only the presenter stage outside video mode repeats it, every 30s)."
+    ]
+  }
+}

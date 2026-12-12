@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elf portal · Secret Santa</title>
+  <link rel="icon" href="/assets/img/capy-face.svg">
+  <link rel="stylesheet" href="/assets/css/theme.css">
+</head>
+<body>
+  <canvas id="snow" data-density="90"></canvas>
+  <main class="app center-page">
+    <div class="card auth-card">
+      <img class="mascot" src="/assets/img/capy-claus.svg" alt="Capy Claus">
+      <span class="word">Secret Santa</span>
+      <h1>Elf portal</h1>
+      <p>Open the invite link your owner sent you. It signs you in here, and it's never a password to anything.</p>
+      <p class="err" id="bad" hidden>That invite link isn't valid anymore. Ask the owner for a new one.</p>
+    </div>
+  </main>
+  <script>if (location.search.includes("invalid")) document.getElementById("bad").hidden = false;</script>
+  <script type="module" src="/assets/js/snow.js"></script>
+</body>
+</html>

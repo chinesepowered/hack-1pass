@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secret Santa workshop board</title>
+<style>
+  /* The in-chat board: the same North Pole Post Office as the dashboard, self-contained for the Grok Bot chat. */
+  :root { --red: #c8102e; --navy: #14213d; --ink-2: #4a5878; --ink-3: #5f6b88; --rule: #e3e7f0; --rule-2: #c9d0e2; --paper-2: #f5f6fa;
+    --pine: #1e6b4a; --pine-tint: #e7f3ec; --gold-ink: #7a5200; --gold-tint: #fff6de; --gold-edge: #d99a1e; --blue-ink: #1d4596; --blue-tint: #eaf0fc;
+    --airmail: repeating-linear-gradient(-45deg, var(--red) 0 9px, #fff 9px 13px, var(--navy) 13px 22px, #fff 22px 26px); }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 12px; font: 13.5px/1.45 "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--navy); background: linear-gradient(180deg, #c8102e, #9a0d24); }
+  header { position: relative; display: flex; align-items: center; gap: 9px; padding: 2px 2px 16px; color: #fff; }
+  header::after { content: ""; position: absolute; left: -12px; right: -12px; bottom: 4px; height: 6px; background: var(--airmail); }
+  header .word { font-weight: 800; font-size: 17px; letter-spacing: 0.08em; text-transform: uppercase; }
+  header .org { color: #ffe3e7; font-size: 13px; }
+  #root { margin-top: 10px; padding: 12px 14px 12px; border-radius: 10px; background: #fff; box-shadow: 0 14px 28px -14px rgba(48, 0, 12, 0.7); }
+  .receipt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 2px 0 10px; border-bottom: 3px double var(--rule-2); color: var(--ink-2); }
+  .receipt .claim { font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy); }
+  .receipt .claim b { margin-left: 4px; font-size: 20px; color: var(--pine); }
+  .receipt b { color: var(--navy); }
+  .receipt .claim b.used { color: var(--gold-ink); }
+  h2 { display: flex; align-items: center; gap: 6px; margin: 14px 0 6px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); }
+  h2 svg { color: var(--red); }
+  .row { display: flex; gap: 9px; align-items: center; padding: 8px 10px; margin-top: 6px; border-radius: 7px; border: 1px solid var(--rule-2); }
+  .row .what { min-width: 0; flex: 1; }
+  .row .sub { color: var(--ink-3); }
+  .dot { width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; flex: none; font-size: 11px; font-weight: 700; color: #fff; }
+  .stamp { width: 24px; height: 28px; display: inline-grid; place-items: center; flex: none; border-radius: 2px; color: var(--blue-ink); background: var(--blue-tint); outline: 1.5px dashed #c3d3f3; outline-offset: 2px; }
+  .ink { margin-left: auto; padding: 3px 6px 2px; border-radius: 4px; white-space: nowrap; font-size: 11.5px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-2); border: 1.5px solid currentColor; }
+  .ink.done { color: var(--pine); background: var(--pine-tint); }
+  .ink.awaiting_approval, .ink.needs_human, .ink.paused, .ink.rotate { color: var(--gold-ink); background: var(--gold-tint); border-color: var(--gold-edge); }
+  .ink.blocked, .ink.denied, .ink.failed, .ink.rejected { color: var(--red); background: #fdecef; }
+  .ink.in_progress, .ink.approved { color: var(--blue-ink); background: var(--blue-tint); }
+  .muted { color: var(--ink-3); }
+  .ok { display: flex; align-items: center; gap: 6px; margin: 12px 0 0; font-weight: 700; color: var(--pine); }
+</style>
+</head>
+<body>
+  <header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="30" height="30" style="border-radius:8px;box-shadow:0 0 0 2px #fff" aria-hidden="true">
+  <defs>
+    <linearGradient id="b-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a4174"/><stop offset="1" stop-color="#14213d"/></linearGradient>
+    <radialGradient id="b-fur" cx="0.42" cy="0.3" r="0.85"><stop offset="0" stop-color="#d9a06a"/><stop offset="0.7" stop-color="#b47843"/><stop offset="1" stop-color="#9a6234"/></radialGradient>
+    <linearGradient id="b-hat" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#d9263f"/><stop offset="1" stop-color="#ff5d70"/></linearGradient>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="32" fill="url(#b-bg)"/>
+  <ellipse cx="22" cy="74" rx="9" ry="8" fill="#9a6234"/>
+  <ellipse cx="106" cy="74" rx="9" ry="8" fill="#9a6234"/>
+  <rect x="20" y="48" width="88" height="80" rx="34" fill="url(#b-fur)"/>
+  <ellipse cx="34" cy="92" rx="9" ry="5.5" fill="#ff7d99" opacity="0.6"/>
+  <ellipse cx="94" cy="92" rx="9" ry="5.5" fill="#ff7d99" opacity="0.6"/>
+  <ellipse cx="45" cy="78" rx="6.5" ry="7.2" fill="#21140c"/>
+  <ellipse cx="83" cy="78" rx="6.5" ry="7.2" fill="#21140c"/>
+  <circle cx="47.5" cy="75" r="2.6" fill="#fff"/><circle cx="85.5" cy="75" r="2.6" fill="#fff"/>
+  <rect x="44" y="84" width="40" height="30" rx="15" fill="#e8b685"/>
+  <rect x="53" y="86" width="22" height="10" rx="5" fill="#5e3a22"/>
+  <path d="M58 101 Q61 105 64 101 Q67 105 70 101" stroke="#5e3a22" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M22 56 C22 30 42 14 68 12 C92 10 108 22 116 40 C110 37 103 37 98 40 C98 46 97 52 96 56 Z" fill="url(#b-hat)"/>
+  <rect x="16" y="50" width="96" height="16" rx="8" fill="#fff"/>
+  <circle cx="118" cy="44" r="9" fill="#fff"/>
+</svg><span class="word">Secret Santa</span><span class="org" id="org"></span></header>
+  <div id="root" class="muted">Loading the workshop…</div>
+<script>
+  // Minimal MCP Apps bridge (JSON-RPC over postMessage): initialize, then render tool results.
+  let nextId = 1;
+  const pending = new Map();
+  const send = (msg) => window.parent.postMessage(msg, "*");
+  const request = (method, params) => new Promise((resolve, reject) => {
+    const id = nextId++;
+    pending.set(id, { resolve, reject });
+    send({ jsonrpc: "2.0", id, method, params });
+  });
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const label = { awaiting_approval: "Waiting for your OK", in_progress: "Out for delivery", approved: "With Santa", needs_human: "Needs a human", done: "Delivered", blocked: "Blocked", denied: "Refused", rejected: "Declined", failed: "Failed", cancelled: "Cancelled" };
+  const ICON = {
+    "❄️": '<path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8 20.2 7.2"/>',
+    "🛒": '<circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/><path d="M3 4h2.3l2.3 11.5h11L21 8H6.3"/>',
+  };
+  const svg = (body, size = 15) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+  const sleighIcon = (emoji) => svg(ICON[emoji] || '<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5.5 12v8h13v-8M12 8v12"/>', 14);
+
+  function render(data) {
+    if (!data || !data.stats) return;
+    document.getElementById("org").textContent = data.owner ? data.owner.org : "";
+    const s = data.stats;
+    const runs = (data.runs || []).map((r) => `<div class="row"><span class="dot" style="background:${esc(r.color)}">${esc(r.elf[0])}</span>
+      <span class="what">${esc(r.elf)} · ${esc(r.action)} <span class="sub">on ${esc(r.sleigh)}</span></span><span class="ink ${esc(r.status)}">${esc(label[r.status] || r.status)}</span></div>`).join("");
+    const sleighs = (data.sleighs || []).map((x) => `<div class="row"><span class="stamp">${sleighIcon(x.icon)}</span><span class="what"><b>${esc(x.name)}</b>
+      <span class="sub">· ${esc(x.riders.join(", ") || "nobody yet")}</span></span><span class="ink ${x.needsRotation ? "rotate" : x.status === "paused" ? "paused" : "done"}">${x.needsRotation ? "Change password" : x.status === "paused" ? "Paused" : "In service"}</span></div>`).join("");
+    document.getElementById("root").outerHTML = `<div id="root">
+      <div class="receipt"><span class="claim">Passwords sent by post<b class="${s.passwordsSharedWithPeople ? "used" : ""}">${s.passwordsSharedWithPeople}</b></span>
+        <span><b>${s.runsDone}</b> delivered</span><span><b>${s.pendingApprovals}</b> waiting on you</span><span><b>${s.elvesActive}</b> elves</span></div>
+      <h2>${svg('<path d="M3 18h14a4 4 0 0 0 4-4"/><path d="M6 18l1-3M15 18l1-3"/><path d="M4 9h3l2 6h7l2-7"/>')}Sleighs</h2>${sleighs}
+      <h2>${svg('<path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5.2 5h13.6L21 13v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/>')}Mailbag</h2>${runs || '<div class="muted">No letters yet.</div>'}
+      ${data.auditOk ? `<p class="ok">${svg('<path d="m5 12.5 4.5 4.5L19 7"/>')}The List is checked twice: every entry intact</p>` : '<p class="muted">The List needs attention</p>'}</div>`;
+    send({ jsonrpc: "2.0", method: "ui/notifications/size-changed", params: { height: document.documentElement.scrollHeight } });
+  }
+
+  window.addEventListener("message", (ev) => {
+    const msg = ev.data;
+    if (!msg || msg.jsonrpc !== "2.0") return;
+    if (msg.id !== undefined && pending.has(msg.id)) {
+      const p = pending.get(msg.id); pending.delete(msg.id);
+      msg.error ? p.reject(msg.error) : p.resolve(msg.result);
+      return;
+    }
+    if (msg.method === "ui/notifications/tool-result") render(msg.params?.structuredContent);
+  });
+
+  request("ui/initialize", {
+    appInfo: { name: "secret-santa-board", version: "1.0.0" },
+    appCapabilities: {},
+    protocolVersion: "2026-01-26",
+  }).then(() => send({ jsonrpc: "2.0", method: "ui/notifications/initialized", params: {} })).catch(() => {});
+</script>
+</body>
+</html>
