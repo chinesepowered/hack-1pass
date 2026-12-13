@@ -47,7 +47,7 @@ cp .env.example .env
 
 Edit `.env`:
 
-- `OP_ACCOUNT`: your 1Password account name, from the desktop app under Settings → Developer → Integrate with other apps. Turn that setting on.
+- `OP_ACCOUNT`: your 1Password account name, as shown at the top left of the 1Password app's main window. Also turn on **Integrate with 1Password SDKs** in Settings → Developer.
 - `PUBLIC_URL`: the tunnel URL.
 - The `op://` references for the Secret Santa item, Snowpost, Elfmart and (optionally) your xAI key. The examples in `.env.example` match the item names above, so they usually work as they are.
 
@@ -113,4 +113,4 @@ Restart with `pnpm start`. The dashboard pill now says **Grok Bot · routine lin
 - **"Grok Bot · not linked"** means `GROK_ROUTINE_WEBHOOK_URL` or the key didn't resolve. Run `pnpm start` and read the startup banner.
 - **Runs stay "Queued for Santa".** Open the routine in Grok Bot and check its last run. You can also ask your Bot to call `secretsanta_get_task` with the run ID shown on the dashboard.
 - **The sleigh warns "move to Private vault".** Grok Bot only signs in with logins from your Personal/Private vault.
-- **Secret Santa can't read 1Password.** Make sure "Integrate with other apps" is on and `OP_ACCOUNT` matches the account name shown there. With a service account (`OP_SERVICE_ACCOUNT_TOKEN`), keep the Snowpost and Elfmart logins in a shared vault that the service account can read. Note that Grok Bot still needs its own copies in your Private vault.
+- **Secret Santa can't read 1Password.** Make sure "Integrate with 1Password SDKs" (Settings → Developer) is on and `OP_ACCOUNT` matches the account name shown there. With a service account (`OP_SERVICE_ACCOUNT_TOKEN`), keep the Snowpost and Elfmart logins in a shared vault that the service account can read. Note that Grok Bot still needs its own copies in your Private vault.

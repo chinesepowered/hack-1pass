@@ -20,7 +20,10 @@ export interface AppDeps {
 
 type Locals = { elfId?: string };
 
-const page = (name: string) => (_req: Request, res: Response) => res.sendFile(name, { root: PUBLIC_DIR });
+// Pages are never cached: /workshop and /elf serve a different page before and after sign-in, and a
+// heuristically cached sign-in page would otherwise come back right after a successful sign-in.
+const page = (name: string) => (_req: Request, res: Response) =>
+  res.sendFile(name, { root: PUBLIC_DIR, cacheControl: false, lastModified: false, etag: false, headers: { "Cache-Control": "no-store" } });
 
 export function buildApp({ santa, bus, config, demoRouters = [] }: AppDeps): express.Express {
   const app = express();
@@ -37,7 +40,7 @@ export function buildApp({ santa, bus, config, demoRouters = [] }: AppDeps): exp
   app.use(express.urlencoded({ extended: false, limit: "64kb" }));
 
   // ── Grok Bot's MCP connector ──
-  app.use(mcpRouter(santa, config.mcpToken));
+  app.use(mcpRouter(santa, config.mcpToken, { quiet: demo }));
 
   // ── sessions ──
   const ownerCookie = hmac(config.sessionSecret, `owner:${sha256(config.ownerKey)}`);
